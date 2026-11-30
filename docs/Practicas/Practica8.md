@@ -145,3 +145,5 @@ Se comprobó que reducir la ganancia proporcional (`Kp = 20`) y acompañarla de 
 
 ## Siguiente paso
 Con las ganancias del nivel N1 validadas (`Kp_giro = 20`, `Kd_giro = 4`), el siguiente paso consiste en escalar la lógica de navegación para el Proyecto Final, incorporando múltiples puntos de ruta (*waypoints*), evasión de obstáculos o seguimiento continuo de trayectorias dinámicas.
+
+> **Nota sobre la orientación del marcador ArUco:** Por cuestiones técnicas que actualmente se están corrigiendo, en esta práctica el marcador ArUco se colocó al revés porque era la única forma en que funcionaba durante las pruebas. Esto se implementó únicamente para poder realizar la práctica y ya se encuentra en proceso de corrección.

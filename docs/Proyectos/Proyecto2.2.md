@@ -1,707 +1,379 @@
-# Proyecto Final — `proyecto_final.py`
-
-```python
-"""
-Proyecto Final - Introducción a la Mecatrónica (Otoño 2026)
-proyecto_final.py: la computadora piensa y el carro (ESP32) obedece.
-
-Cámara -> detecta ArUco (carro y marcador objetivo) y pelota (roja o verde) redonda
-       -> calcula errores -> 2 PID -> M,izq,der por Bluetooth (cada ciclo).
-
-Niveles (teclas):
-    1 = N1: ir al marcador ID_OBJETIVO y detenerse
-    2 = N2: ir a la pelota, ponerse de frente y EMPUJARLA (sigue empujando)
-    3 = N3: colocarse detrás de la pelota y empujarla a la portería
-            (al empujar, igual que N2: de frente y con la pelota centrada)
-    ESPACIO = PARO (manda S)      k = patear (manda K)
-    clic derecho = marcar el centro de la portería
-    clic izquierdo sobre la pelota = calibrar color, tamaño y forma automáticamente
-                                     (reconoce solo si es roja o verde)
-    c = cambiar la pelota entre ROJA y VERDE (cada color guarda su calibración)
-    g = guardar calibración (calibracion.json)    p = imprimir parámetros
-    q = salir (deja el carro detenido)
-
-Distancias en CENTÍMETROS: el programa mide cuántos px es 1 cm con el tamaño
-de nuestro marcador (MARCADOR_ANCHO_CM x MARCADOR_LARGO_CM), así que la
-calibración sirve igual con la cámara de la competencia.
-
-Todo lo que se calibra está en dos ventanas de deslizadores:
-    "Controles: vision"  (IDs, HSV de la pelota, kernel, área mínima, forma)
-    "Controles: control" (umbrales, distancias, ángulos, signo de giro, PID)
-La calibración se carga sola al iniciar si existe calibracion.json.
-
-Requisitos:
-    pip install opencv-contrib-python numpy pyserial
-
-Uso:
-    python proyecto_final.py --puerto COM5
-    python proyecto_final.py --puerto COM5 --fuente 192.168.1.50          # celular (DroidCam)
-    python proyecto_final.py --puerto COM5 --fuente 192.168.1.50:8080     # celular (IP Webcam)
-    python proyecto_final.py --puerto COM5 --fuente http://192.168.1.50:4747/video
-    python proyecto_final.py --sin-bt        # prueba sin carro (no abre el puerto)
-
-Cámara del celular (por Wi-Fi; la laptop y el celular en la MISMA red):
-    DroidCam (Android/iPhone): puerto 4747  -> --fuente IP
-    IP Webcam (Android):       puerto 8080  -> --fuente IP:8080
-    Basta con la IP que muestra la app; el programa arma http://IP:puerto/video.
-    Con una cámara en red, un hilo lee los cuadros sin parar y el control usa
-    siempre el más reciente (si no, el video se va atrasando segundos).
-"""
-import argparse
-import collections
-import csv
-import json
-import math
-import os
-import re
-import sys
-import threading
-import time
-import traceback
-from types import SimpleNamespace
-
-import cv2
-import numpy as np
-
-try:
-    import serial  # pyserial
-except ImportError:
-    serial = None
-
-VENTANA = "Proyecto Final"
-V_VIS = "Controles: vision"
-V_CTL = "Controles: control"
-V_MASC = "Mascara pelota"
-ARCHIVO_CAL = "calibracion.json"
-PUERTO_CELULAR = 4747       # DroidCam; IP Webcam usa 8080 (escríbelo como IP:8080)
-ANCHO, ALTO = 640, 480
-
-# Tamaño REAL del marcador de nuestro carro (solo la parte negra), en cm.
-# Con él se calcula cuántos píxeles mide un centímetro en la cámara que sea,
-# y todas las distancias se configuran en cm (sirven igual en otra cámara).
-MARCADOR_ANCHO_CM = 7.2
-MARCADOR_LARGO_CM = 7.2
-ESCALA_INICIAL = 7.0        # px/cm que se usan hasta ver el marcador por primera vez
-
-# (ventana, atributo, etiqueta, valor inicial, máximo, escala)
-# El valor del deslizador es entero; el valor real = deslizador * escala.
-PARAMS = [
-    (V_VIS, "ID_CARRO",         "ID_CARRO (equipo 0-10)", 3,   20,   1),
-    (V_VIS, "ID_OBJETIVO",      "ID_OBJETIVO (N1, 0-20)", 0,   20,   1),
-    (V_VIS, "COLOR",            "COLOR (0=rojo 1=verde)", 1,   1,    1),
-    (V_VIS, "H1_MAX",           "Rojo H1 max (0..x)",     10,  179,  1),
-    (V_VIS, "H2_MIN",           "Rojo H2 min (x..179)",   170, 179,  1),
-    (V_VIS, "S_MIN",            "Rojo S min",             120, 255,  1),
-    (V_VIS, "V_MIN",            "Rojo V min",             70,  255,  1),
-    (V_VIS, "VERDE_H_MIN",      "Verde H min",            35,  179,  1),
-    (V_VIS, "VERDE_H_MAX",      "Verde H max",            85,  179,  1),
-    (V_VIS, "VERDE_S_MIN",      "Verde S min",            80,  255,  1),
-    (V_VIS, "VERDE_V_MIN",      "Verde V min",            50,  255,  1),
-    (V_VIS, "CERRAR",           "Rellenar huecos px",     9,   31,   1),
-    (V_VIS, "KERNEL",           "Kernel (limpieza)",      3,   15,   1),
-    (V_VIS, "AREA_MIN_PELOTA",  "AREA_MIN_PELOTA px2",    150, 5000, 1),
-    (V_VIS, "CIRC_MIN",         "Circularidad min (x0.01)", 75, 100, 0.01),
-    (V_VIS, "RELLENO_MIN",      "Relleno circulo min (x0.01)", 70, 100, 0.01),
-    # Distancias en CENTÍMETROS, medidas desde el CENTRO del marcador del carro.
-    # Valores pensados para un carro de 21 x 20 cm y una pelota de ~5 cm.
-    (V_CTL, "UMBRAL_LLEGADA_CM", "UMBRAL_LLEGADA cm",     15,  60,   1),
-    (V_CTL, "UMBRAL_APROX_CM",  "UMBRAL_APROX cm",        18,  80,   1),
-    (V_CTL, "D_APROX_CM",       "D_APROX cm (detras)",    20,  80,   1),
-    (V_CTL, "R_EVITAR_CM",      "R_EVITAR cm",            15,  60,   1),
-    (V_CTL, "R_RODEO_CM",       "R_RODEO cm",             22,  80,   1),
-    (V_CTL, "GOL_RADIO_CM",     "GOL_RADIO cm",           8,   40,   1),
-    (V_CTL, "ANG_PRIMERO_GIRA", "Gira primero > grados",  30,  180,  1),
-    (V_CTL, "ANG_LLEGADA",      "Llegar de frente < grados", 8, 45,  1),
-    (V_CTL, "VEL_EMPUJE",       "Vel. de empuje N2/N3 (0-255)", 150, 255, 1),
-    (V_CTL, "ANG_EMPUJE",       "ANG_EMPUJE grados",      35,  180,  1),
-    (V_CTL, "SIGNO_GIRO",       "SIGNO_GIRO (0=-1, 1=+1)", 0,  1,    1),
-    (V_CTL, "GIRO_KP",          "Giro kp",                120, 400,  1),
-    (V_CTL, "GIRO_KI",          "Giro ki (x0.01)",        0,   200,  0.01),
-    (V_CTL, "GIRO_KD",          "Giro kd",                8,   100,  1),
-    (V_CTL, "GIRO_LIM",         "Giro limite",            180, 255,  1),
-    (V_CTL, "AVANCE_KP",        "Avance kp por cm (x0.1)", 60, 300,  0.1),
-    (V_CTL, "AVANCE_KI",        "Avance ki (x0.01)",      0,   200,  0.01),
-    (V_CTL, "AVANCE_KD",        "Avance kd (x0.01)",      0,   200,  0.01),
-    (V_CTL, "AVANCE_LIM",       "Avance limite",          200, 255,  1),
-]
-
-C = SimpleNamespace()      # configuración vigente (la actualizan los deslizadores)
-DEBUG = {"A": None, "W": None, "E": None}   # puntos auxiliares de N3 (para dibujar)
-
-
-# ======================= Configuración / calibración =====================
-def _aplicar(valores):
-    """Pasa valores crudos de deslizador (dict atributo->int) a C."""
-    for _, attr, _, _, _, escala in PARAMS:
-        setattr(C, attr, valores[attr] * escala)
-    for attr in ("ID_CARRO", "ID_OBJETIVO", "COLOR", "H1_MAX", "H2_MIN", "S_MIN", "V_MIN",
-                 "VERDE_H_MIN", "VERDE_H_MAX", "VERDE_S_MIN", "VERDE_V_MIN",
-                 "AREA_MIN_PELOTA", "KERNEL", "CERRAR"):
-        setattr(C, attr, int(getattr(C, attr)))
-    C.KERNEL = max(1, C.KERNEL) | 1                      # impar y >= 1
-    C.CERRAR = max(1, C.CERRAR) | 1
-    C.NOMBRE_COLOR = "verde" if C.COLOR else "roja"
-    C.SIGNO_GIRO = 1 if valores["SIGNO_GIRO"] else -1
-    # UMBRAL_APROX debe ser mayor que UMBRAL_LLEGADA (si no, nunca pasa a EMPUJAR)
-    C.APROX_CORREGIDO = C.UMBRAL_APROX_CM <= C.UMBRAL_LLEGADA_CM
-    if C.APROX_CORREGIDO:
-        C.UMBRAL_APROX_CM = C.UMBRAL_LLEGADA_CM + 1
-
-
-ESCALA = {"px_cm": ESCALA_INICIAL, "medida": False}
-
-
-def actualizar_escala(esquinas):
-    """px por cm a partir del área de NUESTRO marcador en la imagen (suavizado).
-    Usa el área y no un lado, así no importa cómo esté girado el marcador."""
-    pts = esquinas.get(C.ID_CARRO)
-    if pts is None:
-        return                                            # se queda la última medida
-    area_px = abs(cv2.contourArea(pts.astype(np.float32)))
-    if area_px < 20:
-        return
-    px_cm = math.sqrt(area_px / (MARCADOR_ANCHO_CM * MARCADOR_LARGO_CM))
-    if ESCALA["medida"]:
-        ESCALA["px_cm"] = 0.9 * ESCALA["px_cm"] + 0.1 * px_cm
-    else:
-        ESCALA["px_cm"], ESCALA["medida"] = px_cm, True
-
-
-def convertir_distancias():
-    """Pasa las distancias de cm (deslizadores) a px (lo que usa el control)."""
-    k = ESCALA["px_cm"]
-    C.ESCALA = k
-    for nombre in ("UMBRAL_LLEGADA", "UMBRAL_APROX", "D_APROX", "R_EVITAR",
-                   "R_RODEO", "GOL_RADIO"):
-        setattr(C, nombre, getattr(C, nombre + "_CM") * k)
-
-
-def valores_por_defecto():
-    return {attr: ini for _, attr, _, ini, _, _ in PARAMS}
-
-
-def cargar_calibracion():
-    valores = valores_por_defecto()
-    if os.path.exists(ARCHIVO_CAL):
-        try:
-            with open(ARCHIVO_CAL, encoding="utf-8") as f:
-                for k, v in json.load(f).items():
-                    if k in valores:
-                        valores[k] = int(v)
-            print(f"Calibración cargada de {ARCHIVO_CAL}")
-        except (OSError, ValueError) as e:
-            print(f"No se pudo leer {ARCHIVO_CAL}: {e}")
-    return valores
-
-
-def nada(_):
-    pass
-
-
-def crear_controles(valores):
-    cuenta = {}
-    for ventana, attr, etiqueta, _, maximo, _ in PARAMS:
-        if ventana not in cuenta:
-            cv2.namedWindow(ventana, cv2.WINDOW_NORMAL)
-            cuenta[ventana] = 0
-        inicial = max(0, min(maximo, valores[attr]))
-        cv2.createTrackbar(etiqueta, ventana, inicial, maximo, nada)
-        cuenta[ventana] += 1
-    for ventana, n in cuenta.items():
-        cv2.resizeWindow(ventana, 460, min(55 * n, 850))
-
-
-def leer_deslizadores():
-    return {attr: cv2.getTrackbarPos(etiqueta, ventana)
-            for ventana, attr, etiqueta, _, _, _ in PARAMS}
-
-
-def guardar_calibracion(valores):
-    with open(ARCHIVO_CAL, "w", encoding="utf-8") as f:
-        json.dump(valores, f, indent=2)
-    print(f"Calibración guardada en {ARCHIVO_CAL}")
-
-
-# ============================ Utilidades =================================
-def norm_ang(a):
-    """Normaliza un ángulo a [-pi, pi]."""
-    return math.atan2(math.sin(a), math.cos(a))
-
-
-def lim(x, tope=255):
-    return int(max(-tope, min(tope, round(x))))
-
-
-def dist(p, q):
-    return math.hypot(p[0] - q[0], p[1] - q[1])
-
-
-def dist_punto_segmento(p, a, b):
-    dx, dy = b[0] - a[0], b[1] - a[1]
-    l2 = dx * dx + dy * dy
-    if l2 == 0:
-        return dist(p, a)
-    t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2))
-    return dist(p, (a[0] + t * dx, a[1] + t * dy))
-
-
-class PID:
-    def __init__(self, kp, ki, kd, limite, limite_integral=100.0):
-        self.kp, self.ki, self.kd = kp, ki, kd
-        self.limite = limite
-        self.limite_integral = limite_integral
-        self.reiniciar()
-
-    def reiniciar(self):
-        self.integral = 0.0
-        self.error_anterior = None
-        self.t_anterior = time.time()
-
-    def calcular(self, error):
-        t = time.time()
-        dt = max(t - self.t_anterior, 1e-3)              # dt real
-        self.t_anterior = t
-        self.integral += error * dt
-        L = self.limite_integral                          # anti-windup
-        self.integral = max(-L, min(L, self.integral))
-        if self.error_anterior is None:                   # 1er ciclo: sin tirón
-            self.error_anterior = error
-        derivada = (error - self.error_anterior) / dt
-        self.error_anterior = error
-        u = self.kp * error + self.ki * self.integral + self.kd * derivada
-        return max(-self.limite, min(self.limite, u))
-
-    def actualizar_ganancias(self, kp, ki, kd, limite):
-        self.kp, self.ki, self.kd, self.limite = kp, ki, kd, limite
-
-
-# ============================ Percepción =================================
-def crear_detector(nombre_dict):
-    """Compatible con OpenCV >= 4.7 y versiones anteriores."""
-    if not hasattr(cv2.aruco, nombre_dict):
-        sys.exit(f"Diccionario desconocido: {nombre_dict}")
-    dic = cv2.aruco.getPredefinedDictionary(getattr(cv2.aruco, nombre_dict))
-    if hasattr(cv2.aruco, "ArucoDetector"):
-        det = cv2.aruco.ArucoDetector(dic, cv2.aruco.DetectorParameters())
-        return lambda g: det.detectMarkers(g)
-    params = cv2.aruco.DetectorParameters_create()
-    return lambda g: cv2.aruco.detectMarkers(g, dic, parameters=params)
-
-
-def detectar_poses(frame, detector):
-    """Devuelve (poses, esquinas).
-    poses[id] = ((cx, cy), heading_rad); heading: 0 = derecha, -90° = arriba.
-    esquinas[id] = 4 puntos TL, TR, BR, BL (para dibujar)."""
-    gris = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-    esquinas_det, ids, _ = detector(gris)
-    poses, esquinas = {}, {}
-    if ids is not None:
-        for c, id_ in zip(esquinas_det, ids.flatten()):
-            pts = c.reshape(4, 2)                         # TL, TR, BR, BL
-            centro = pts.mean(axis=0)
-            frente = (pts[0] + pts[1]) / 2
-            heading = math.atan2(frente[1] - centro[1], frente[0] - centro[0])
-            poses[int(id_)] = ((float(centro[0]), float(centro[1])), heading)
-            esquinas[int(id_)] = pts
-    return poses, esquinas
-
-
-def forma_redonda(c):
-    """Qué tan circular es un contorno. Devuelve (circularidad, relleno, centro, radio).
-    circularidad = 4*pi*área / perímetro² del contorno convexo (círculo = 1, cuadrado = 0.79)
-    relleno      = área / área del círculo mínimo que lo encierra (círculo ~ 1,
-                   cuadrado = 0.64, rectángulo 2:1 = 0.51, línea ~ 0).
-    Las dos usan el contorno convexo: así los huequitos del borde (pelota impresa
-    en 3D, brillos) no la hacen parecer menos redonda."""
-    casco = cv2.convexHull(c)                             # quita bordes dentados
-    area = cv2.contourArea(casco)
-    per = cv2.arcLength(casco, True)
-    circ = 4 * math.pi * area / (per * per) if per > 0 else 0.0
-    (x, y), r = cv2.minEnclosingCircle(c)
-    relleno = area / (math.pi * r * r) if r > 0 else 0.0
-    return min(circ, 1.0), min(relleno, 1.0), (x, y), r
-
-
-def mascara_color(frame, cerrar=None):
-    """Máscara blanca donde está el color de la pelota (rojo o verde, según C.COLOR).
-    Orden de limpieza pensado para pelotas con huecos (impresas en 3D):
-      1) CERRAR rellena los huequitos y une los pedazos de la pelota,
-      2) KERNEL (apertura) quita después los puntitos sueltos del fondo.
-    Si se abriera primero, la apertura se comería la red de plástico entre huecos."""
-    hsv = cv2.cvtColor(cv2.GaussianBlur(frame, (5, 5), 0), cv2.COLOR_BGR2HSV)
-    if C.COLOR == 1:                                      # verde: un solo rango
-        mascara = cv2.inRange(hsv, np.array((C.VERDE_H_MIN, C.VERDE_S_MIN, C.VERDE_V_MIN)),
-                              np.array((C.VERDE_H_MAX, 255, 255)))
-    else:                                                 # rojo: dos rangos
-        m1 = cv2.inRange(hsv, np.array((0, C.S_MIN, C.V_MIN)),
-                         np.array((C.H1_MAX, 255, 255)))
-        m2 = cv2.inRange(hsv, np.array((C.H2_MIN, C.S_MIN, C.V_MIN)),
-                         np.array((179, 255, 255)))
-        mascara = m1 | m2
-    n = cerrar or C.CERRAR
-    kc = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
-    mascara = cv2.morphologyEx(mascara, cv2.MORPH_CLOSE, kc)   # 1) rellenar huecos
-    ko = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (C.KERNEL, C.KERNEL))
-    return cv2.morphologyEx(mascara, cv2.MORPH_OPEN, ko)       # 2) quitar ruido
-
-
-def calibrar_pelota(frame, pt):
-    """Clic izquierdo sobre la pelota: reconoce si es roja o verde, mide su color
-    alrededor del clic y, con ese color, su tamaño y su forma.
-    Devuelve (dict atributo->valor de deslizador, mensaje)."""
-    x, y = int(pt[0]), int(pt[1])
-    hsv = cv2.cvtColor(cv2.GaussianBlur(frame, (5, 5), 0), cv2.COLOR_BGR2HSV)
-    r = 10
-    parche = hsv[max(0, y - r):y + r + 1, max(0, x - r):x + r + 1].reshape(-1, 3).astype(float)
-    if len(parche) == 0:
-        return None, "Clic fuera de la imagen"
-    clip = lambda val, lo, hi: int(max(lo, min(hi, round(val))))
-
-    # Matiz "continuo": el rojo queda alrededor de 0 (de -90 a 90)
-    h = np.where(parche[:, 0] > 90, parche[:, 0] - 180, parche[:, 0])
-    color = parche[:, 1] > 50                             # ignora huecos/fondo grisáceo
-    if color.sum() < len(parche) * 0.25:
-        return None, "Ahi no hay color: haz clic en el centro de la pelota"
-    h_med = np.median(h[color])
-    if abs(h_med) <= 20:
-        es_verde = False
-    elif 30 <= h_med <= 95:
-        es_verde = True
-    else:
-        return None, f"No es rojo ni verde (matiz {h_med:.0f}): haz clic en la pelota"
-
-    # Solo los píxeles de la pelota (mismo matiz): fuera huecos, fondo y sombras raras
-    de_pelota = color & (np.abs(h - h_med) < 15)
-    hp, sp, vp = h[de_pelota], parche[de_pelota, 1], parche[de_pelota, 2]
-    s_min = clip(np.percentile(sp, 10) * 0.6, 50, 200)
-    v_min = clip(np.percentile(vp, 10) * 0.45, 30, 200)
-    if es_verde:
-        nuevo = {"COLOR": 1,
-                 "VERDE_H_MIN": clip(np.percentile(hp, 5) - 8, 25, 90),
-                 "VERDE_H_MAX": clip(np.percentile(hp, 95) + 8, 40, 100),
-                 "VERDE_S_MIN": s_min, "VERDE_V_MIN": v_min}
-    else:
-        nuevo = {"COLOR": 0,
-                 "H1_MAX": clip(max(np.percentile(hp, 95), 0) + 6, 4, 30),
-                 "H2_MIN": clip(180 + min(np.percentile(hp, 5), 0) - 6, 150, 176),
-                 "S_MIN": s_min, "V_MIN": v_min}
-    for attr, val in nuevo.items():                       # probar el color nuevo
-        setattr(C, attr, val)
-
-    # Con el color nuevo, ¿qué mancha contiene el clic? -> tamaño y forma reales
-    cerrar = max(C.CERRAR, 9)
-    cnts, _ = cv2.findContours(mascara_color(frame, cerrar), cv2.RETR_EXTERNAL,
-                               cv2.CHAIN_APPROX_SIMPLE)
-    dentro = [c for c in cnts if cv2.pointPolygonTest(c, (float(x), float(y)), False) >= 0]
-    nombre = "verde" if es_verde else "roja"
-    if not dentro:
-        return nuevo, f"Color {nombre} calibrado (no encontre la silueta: sube Rellenar huecos)"
-    c = max(dentro, key=cv2.contourArea)
-    circ, relleno, _, radio = forma_redonda(c)
-    area_circulo = math.pi * radio * radio
-    nuevo["AREA_MIN_PELOTA"] = clip(area_circulo * 0.3, 30, 5000)  # aguanta que la tapen
-    nuevo["CIRC_MIN"] = clip(circ * 100 - 12, 50, 80)
-    nuevo["RELLENO_MIN"] = clip(relleno * 100 - 12, 45, 75)
-    # Rellenar huecos proporcional al tamaño de la pelota (~1/6 del diámetro)
-    nuevo["CERRAR"] = clip(2 * radio / 6, 5, 21) | 1
-    msg = (f"Pelota {nombre} calibrada: diametro ~{2 * radio:.0f}px c={circ:.2f} "
-           f"r={relleno:.2f}  (g = guardar)")
-    if circ < 0.7 or relleno < 0.6:
-        msg += "  !! se ve poco redonda: sube Rellenar huecos"
-    return nuevo, msg
-
-
-def detectar_pelota(frame):
-    """Busca la pelota: rojo Y redondo.
-    Devuelve (centro | None, contorno | None, máscara limpia, candidatos).
-    candidatos = [(contorno, circularidad, relleno, aceptado)] de todos los objetos
-    rojos con área suficiente (para dibujar por qué se rechazó cada uno)."""
-    mascara = mascara_color(frame)
-    cnts, _ = cv2.findContours(mascara, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-
-    candidatos, mejor, area_mejor = [], None, 0
-    for c in cnts:
-        area = cv2.contourArea(c)
-        if area < C.AREA_MIN_PELOTA:
-            continue                                      # ruido: ni se dibuja
-        circ, relleno, _, _ = forma_redonda(c)
-        redondo = circ >= C.CIRC_MIN and relleno >= C.RELLENO_MIN
-        candidatos.append([c, circ, relleno, False])
-        if redondo and area > area_mejor:                 # el redondo más grande
-            mejor, area_mejor = len(candidatos) - 1, area
-    if mejor is None:
-        return None, None, mascara, candidatos
-    candidatos[mejor][3] = True
-    c = candidatos[mejor][0]
-    M = cv2.moments(c)
-    if M["m00"] == 0:
-        return None, None, mascara, candidatos
-    return (M["m10"] / M["m00"], M["m01"] / M["m00"]), c, mascara, candidatos
-
-
-# ============================== Control ==================================
-def calcular_errores(pose_carro, p_obj):
-    (cx, cy), heading = pose_carro
-    ang_obj = math.atan2(p_obj[1] - cy, p_obj[0] - cx)
-    e_ang = norm_ang(ang_obj - heading)
-    e_dist = math.hypot(p_obj[0] - cx, p_obj[1] - cy)
-    return e_dist, e_ang
-
-
-def paso_control(pose_carro, p_obj, pid_giro, pid_avance, empujar=False,
-                 de_paso=False, v_max=None):
-    """Llegar al objetivo DE FRENTE, no solo tocarlo.
-- Solo se da por llegado si está cerca (UMBRAL_LLEGADA) Y apuntando al
-      objetivo con menos de ANG_LLEGADA grados de error.
-- Lejos, puede avanzar con hasta ANG_PRIMERO_GIRA de error (curva suave).
-      Al acercarse, ese margen se va cerrando hasta ANG_LLEGADA: así llega
-      alineado y empuja con el centro del frente, no con una esquina.
-- Si ya está a distancia pero chueco, se queda en su lugar girando hasta
-      quedar de frente.
-- empujar=True (nivel 2): al llegar de frente NO se detiene; sigue avanzando
-      a VEL_EMPUJE corrigiendo la dirección para mantener la pelota al centro.
-- de_paso=True (puntos A y W del nivel 3): es solo un punto por donde pasar,
-      no hay que "llegar de frente". Se considera alcanzado a 4 cm y la máquina
-      de estados decide el siguiente objetivo.
-- v_max: tope de velocidad de avance (al empujar en el nivel 3)."""
-    e_dist, e_ang = calcular_errores(pose_carro, p_obj)
-    ang_llegada = math.radians(C.ANG_LLEGADA)
-    if de_paso:
-        if e_dist < 4 * C.ESCALA:
-            pid_avance.reiniciar()
-            return 0, 0, e_dist, e_ang
-        umbral = 4 * C.ESCALA
-    else:
-        umbral = C.UMBRAL_LLEGADA
-    if not de_paso and e_dist < umbral and abs(e_ang) <= ang_llegada:
-        if not empujar:
-            pid_giro.reiniciar()                          # llegó, de frente: alto
-            pid_avance.reiniciar()
-            return 0, 0, e_dist, e_ang
-        # Pegado a la pelota y de frente: empujarla, corrigiendo para no perderla
-        w = C.SIGNO_GIRO * pid_giro.calcular(e_ang)
-        v = C.VEL_EMPUJE
-        return lim(v - w), lim(v + w), e_dist, e_ang
-    w = C.SIGNO_GIRO * pid_giro.calcular(e_ang)
-    v = pid_avance.calcular(e_dist / C.ESCALA)            # en cm: igual en cualquier cámara
-
-    # Margen de ángulo para avanzar: ANG_PRIMERO_GIRA lejos, ANG_LLEGADA al llegar
-    ang_lejos = max(math.radians(C.ANG_PRIMERO_GIRA), ang_llegada)
-    cerca = 2.5 * umbral                                 # desde aquí se va cerrando
-    if de_paso or e_dist >= cerca:
-        margen = ang_lejos
-    else:
-        f = max(0.0, (e_dist - umbral) / max(cerca - umbral, 1e-6))
-        margen = ang_llegada + f * (ang_lejos - ang_llegada)
-    # Avance suave: de frente avanza completo; con error = margen ya solo gira
-    v *= max(0.0, 1.0 - abs(e_ang) / max(margen, 1e-3))
-    if not de_paso and e_dist < umbral:
-        v = 0                                             # ya está ahí: solo alinearse
-    if v_max is not None:
-        v = min(v, v_max)
-    return lim(v - w), lim(v + w), e_dist, e_ang
-
-
-def punto_aproximacion(bola, porteria, d=None):
-    d = C.D_APROX if d is None else d
-    bx, by = bola
-    gx, gy = porteria
-    n = math.hypot(gx - bx, gy - by) or 1.0
-    ux, uy = (gx - bx) / n, (gy - by) / n                 # pelota -> portería
-    return (bx - d * ux, by - d * uy)                     # detrás de la pelota
-
-
-def punto_con_rodeo(carro, bola, A, porteria):
-    DEBUG["W"] = None
-    if dist_punto_segmento(bola, carro, A) >= C.R_EVITAR:
-        return A                                          # camino libre
-    n = math.hypot(porteria[0] - bola[0], porteria[1] - bola[1]) or 1.0
-    ux, uy = (porteria[0] - bola[0]) / n, (porteria[1] - bola[1]) / n
-    px, py = -uy, ux                                      # perpendicular
-    lado = 1 if ((carro[0] - bola[0]) * px + (carro[1] - bola[1]) * py) >= 0 else -1
-    W = (bola[0] + lado * px * C.R_RODEO, bola[1] + lado * py * C.R_RODEO)
-    if dist(carro, W) < C.UMBRAL_APROX:
-        return A                                          # ya rodeó: sigue a A
-    DEBUG["W"] = W
-    return W                                              # primero rodea
-
-
-def objetivo_n3(estado, carro, bola, porteria):
-    """Nivel 3 por pasos (cada paso se compromete hasta cumplirse):
-      APROXIMAR -> decide: si el camino a A está libre va a A, si no, RODEAR.
-      RODEAR    -> va al punto W (a un lado de la pelota) hasta llegar a él.
-      IR_A      -> ya rodeó: va directo a A (detrás de la pelota).
-      EMPUJAR   -> va hacia E (más allá de la pelota, en la línea a la portería).
-    Entrar a EMPUJAR exige estar cerca de A y BIEN alineado (ANG_EMPUJE / 2);
-    salir solo si se desalinea más que ANG_EMPUJE (histéresis: no titubea)."""
-    if dist(bola, porteria) < C.GOL_RADIO:
-        return None, estado                               # ¡gol! alto
-    A = punto_aproximacion(bola, porteria)
-    DEBUG["A"] = A
-    ang_cb = math.atan2(bola[1] - carro[1], bola[0] - carro[0])
-    ang_bg = math.atan2(porteria[1] - bola[1], porteria[0] - bola[0])
-    desvio = abs(norm_ang(ang_cb - ang_bg))               # 0 = carro justo detrás
-    E = punto_aproximacion(bola, porteria, -C.D_APROX)    # más allá de la pelota
-
-    if estado == "EMPUJAR":
-        if desvio <= math.radians(C.ANG_EMPUJE):
-            DEBUG["E"] = E
-            return E, estado                              # sigue empujando
-        estado = "APROXIMAR"                              # perdió la línea
-    if dist(carro, A) < C.UMBRAL_APROX and desvio <= math.radians(C.ANG_EMPUJE) / 2:
-        DEBUG["E"] = E
-        return E, "EMPUJAR"                               # detrás y alineado
-
-    libre = dist_punto_segmento(bola, carro, A) >= C.R_EVITAR
-    if estado == "IR_A":
-        # Ya rodeó. Solo regresa a APROXIMAR si la pelota se movió y quedó
-        # claramente en medio del camino.
-        if dist_punto_segmento(bola, carro, A) >= 0.6 * C.R_EVITAR:
-            return A, estado
-        estado = "APROXIMAR"
-    if estado == "APROXIMAR":
-        if libre:
-            return A, estado
-        estado = "RODEAR"
-    # RODEAR: W a un lado de la pelota (del lado donde ya está el carro)
-    n = math.hypot(porteria[0] - bola[0], porteria[1] - bola[1]) or 1.0
-    ux, uy = (porteria[0] - bola[0]) / n, (porteria[1] - bola[1]) / n
-    px, py = -uy, ux
-    lado = 1 if ((carro[0] - bola[0]) * px + (carro[1] - bola[1]) * py) >= 0 else -1
-    W = (bola[0] + lado * px * C.R_RODEO, bola[1] + lado * py * C.R_RODEO)
-    if dist(carro, W) < 6 * C.ESCALA:
-        return A, "IR_A"                                  # ya rodeó: ahora a A
-    DEBUG["W"] = W
-    return W, "RODEAR"
-
-
-def elegir_objetivo(modo, estado, pose_carro, poses, bola, porteria):
-    """Devuelve (punto objetivo | None, estado). None = alto."""
-    DEBUG["A"] = DEBUG["W"] = DEBUG["E"] = None
-    if modo == "1":                                       # N1: ir al marcador
-        if C.ID_OBJETIVO != C.ID_CARRO and C.ID_OBJETIVO in poses:
-            return poses[C.ID_OBJETIVO][0], estado
-        return None, estado
-    if modo == "2":                                       # N2: ir a la pelota
-        return bola, estado
-    if modo == "3" and bola and porteria:                 # N3: anotar
-        return objetivo_n3(estado, pose_carro[0], bola, porteria)
-    return None, estado
-
-
-# ============================== Bluetooth ================================
-def puertos_disponibles():
-    """Texto con los puertos COM que existen ahora (para el mensaje de error)."""
-    try:
-        from serial.tools import list_ports
-        lista = sorted(list_ports.comports(), key=lambda p: p.device)
-    except Exception:
-        lista = []
-    if not lista:
-        return ("No hay NINGUN puerto COM. Empareja el carro por Bluetooth (encendido)\n"
-                "y revisa: Configuracion > Bluetooth > Mas opciones de Bluetooth > Puertos COM.")
-    txt = "Puertos que existen ahora:\n"
-    for p in lista:
-        bt = "  <- Bluetooth" if "bluetooth" in (p.description or "").lower() else ""
-        txt += f"   {p.device:7} {p.description}{bt}\n"
-    txt += ("Usa el SALIENTE del carro. Para saber cual es: Configuracion > Bluetooth >\n"
-            "Mas opciones de Bluetooth > pestana Puertos COM (Direccion: Saliente).")
-    return txt
-
-
-class Enlace:
-    """Envía los comandos al carro desde un HILO APARTE.
-- El ciclo principal nunca se congela esperando al Bluetooth (antes, con la
-      conexión fallando, cada write bloqueaba hasta 0.2 s y la imagen se trababa).
-- Solo se envía el comando M más reciente (los viejos ya no sirven);
-      S y K nunca se descartan.
-- Si la conexión se cae (p. ej. el ESP32 se reinició), reintenta abrir el
-      puerto cada 2 s. Al reconectar, el programa pasa a PARO por seguridad."""
-
-    def __init__(self, puerto, simulado):
-        self.puerto = puerto
-        self.ser = None
-        self.error = ""
-        self.simulado = simulado
-        self.conectado = False
-        self.reconexiones = 0
-        self.lentos = 0                                   # envíos que tardaron demasiado
-        self._lento_desde = None
-        self._ultimo_m = None
-        self._urgentes = collections.deque()
-        self._cond = threading.Condition()
-        self._vivo = True
-        self._hilo = None
-        if simulado:
-            return
-        if serial is None:
-            sys.exit("Falta pyserial: pip install pyserial (o usa --sin-bt)")
-        try:
-            self.ser = self._abrir()
-        except Exception as e:
-            sys.exit(f"No se pudo abrir {puerto}: {e}\n\n" + puertos_disponibles())
-        self.conectado = True
-        self._hilo = threading.Thread(target=self._enviar, daemon=True)
-        self._hilo.start()
-
-    def _abrir(self):
-        return serial.Serial(self.puerto, 115200, timeout=0, write_timeout=0.5)
-
-    def write(self, datos):
-        """No bloquea: deja el comando para que el hilo lo envíe."""
-        if self.simulado:
-            return
-        with self._cond:
-            if datos.startswith(b"M,"):
-                self._ultimo_m = datos                    # reemplaza al anterior
-            else:
-                self._urgentes.append(datos)              # S, K: siempre se mandan
-            self._cond.notify()
-
-    def _reconectar(self):
-        try:
-            ser = self._abrir()
-        except Exception as e:
-            self.error = f"desconectado, reintentando... ({str(e)[:60]})"
-            time.sleep(2)
-            return
-        with self._cond:                                  # lo pendiente ya es viejo
-            self._ultimo_m = None
-            self._urgentes.clear()
-        self.ser = ser
-        self.conectado, self.error = True, ""
-        self.reconexiones += 1
-        print(f"Bluetooth reconectado ({self.puerto}).")
-
-    def _enviar(self):
-        while self._vivo:
-            if self.ser is None:
-                self._reconectar()
-                continue
-            with self._cond:
-                self._cond.wait_for(lambda: self._urgentes or self._ultimo_m
-                                    or not self._vivo, timeout=0.5)
-                if not self._vivo:
-                    break
-                if self._urgentes:
-                    datos = self._urgentes.popleft()
-                elif self._ultimo_m:
-                    datos, self._ultimo_m = self._ultimo_m, None
-                else:
-                    continue
-            try:
-                self.ser.write(datos)
-                self.error = ""
-                self._lento_desde = None
-                continue
-            except Exception as e:
-                es_lento = type(e).__name__ == "SerialTimeoutException"
-                if es_lento:
-                    # Un envío lento NO es una desconexión: el Bluetooth de la
-                    # laptop a veces se atrasa (sobre todo si comparte antena con
-                    # el Wi-Fi de la cámara). Se descarta ese comando y se sigue.
-                    # Solo si lleva 3 s seguidos sin poder enviar, se reconecta.
-                    ahora = time.time()
-                    if self._lento_desde is None:
-                        self._lento_desde = ahora
+# Proyecto Final: Carro Autónomo (Fútbol de robots VSSS)
+
+**Institución:** Universidad Iberoamericana Puebla  
+**Materia:** Introducción a la Mecatrónica  
+**Periodo:** Otoño 2026  
+**Integrantes:**  
+
+* Daniel Alejandro Trejo Macías  
+* Carlos Mario Díaz Moscoso  
+* Johan Mauricio Cerqueda Rojas  
+* Jose Pablo Sánchez Guerrero  
+* Abraham Ramírez García  
+
+**Equipo:** Grupo A, equipo 3 (marcador ArUco **ID 3**)
+
+!!! abstract "En resumen"
+    Convertimos el carro del Proyecto 1 en un **robot autónomo que juega fútbol solo**. Un celular con DroidCam funciona como cámara sobre la cancha, la laptop detecta el carro y la pelota verde con OpenCV, decide con dos PID hacia dónde moverse y le manda las velocidades al ESP32 por Bluetooth.
+    
+    **Resultado:** en la demostración con la maestra el carro **cumplió los niveles N1, N2 y N3**. En el torneo no pudimos jugar por problemas con la conexión de internet del lugar.
+
+## Objetivo
+
+En el Proyecto 1 el carro se manejaba con un control de Xbox. En el Proyecto Final **nadie lo maneja: el carro juega solo**. Es una versión simplificada (1 contra 1) de la categoría IEEE Very Small Size Soccer (VSSS) de la LARC, usando el mismo carro que construimos en el Proyecto 1.
+
+| Nivel | El carro logra… | Nuestro resultado |
+|---|---|---|
+| N1 · Navegar | Llegar solo a un marcador objetivo (ID 0) y detenerse | ✅ Cumplido |
+| N2 · Cazar | Llegar solo a la pelota, detectada por color y sin marcador | ✅ Cumplido |
+| N3 · Anotar | Empujar la pelota y meter gol en portería vacía | ✅ Cumplido |
+| N4 · Competir | Jugar 1 contra 1 contra otro carro autónomo en el torneo | ❌ No se pudo (conexión) |
+
+## Arquitectura del sistema
+
+La idea principal: **la laptop piensa y el carro obedece**. Todo el procesamiento vive en la laptop; el carro solo recibe las velocidades de sus ruedas. El ciclo se repite con cada cuadro de la cámara.
+
+```mermaid
+flowchart LR
+    A["📱 Celular con DroidCam<br/>(cámara sobre la cancha)"] -- "Wi-Fi<br/>video" --> B["💻 Laptop (Python + OpenCV)<br/>1. Detecta el carro (ArUco ID 3)<br/>2. Detecta la pelota verde<br/>3. Calcula los errores<br/>4. PID de giro y de avance"]
+    B -- "Bluetooth<br/>M,izq,der" --> C["🔌 ESP32<br/>+ puente H TB6612FNG"]
+    C --> D["⚙️ Motores izquierdo<br/>y derecho"]
+    D -. "el carro se mueve<br/>y la cámara vuelve a medir" .-> A
 ```
+
+| Parte | Qué hace |
+|---|---|
+| Cámara | Un **celular con la app DroidCam**, fijo sobre la cancha. Manda el video a la laptop por Wi-Fi (los dos en la misma red) |
+| Laptop | Corre `proyecto_final.py`: ve el carro y la pelota, calcula qué tan lejos y qué tan chueco está el carro, y decide las velocidades |
+| ESP32 | Corre `carro_futbol.ino`: recibe las velocidades por Bluetooth y mueve los motores. Si dejan de llegar órdenes, se detiene solo |
+
+### Los mensajes entre la laptop y el carro
+
+La laptop le habla al carro con mensajes de texto muy cortos:
+
+| Mensaje | Qué significa | Ejemplo |
+|---|---|---|
+| `M,izq,der` | Velocidad de cada rueda, de −255 (atrás) a 255 (adelante) | `M,150,150` avanza recto · `M,100,-100` gira en su lugar a la derecha |
+| `S` | Alto total | Se manda con la tecla `ESPACIO` y siempre al cerrar el programa |
+| `K` | Patear con el servo | Tecla `k` |
+
+!!! tip "Un mensaje en cada ciclo"
+    La laptop manda `M,izq,der` en **cada cuadro**, aunque sea `M,0,0`. Así el carro sabe que la conexión sigue viva; si deja de recibir mensajes, frena solo (failsafe).
+
+## Visión: cómo el programa "ve" la cancha
+
+El programa tiene que encontrar dos cosas en cada imagen: **el carro** y **la pelota**. Cada una se detecta de forma distinta.
+
+| | El carro | La pelota |
+|---|---|---|
+| ¿Cómo se reconoce? | Por su marcador ArUco | Por su color verde y su forma redonda |
+| ¿Qué se obtiene? | Posición **y hacia dónde apunta** | Solo su posición |
+
+### 1. El carro: marcador ArUco ID 3
+
+Un marcador ArUco es un cuadro blanco y negro, parecido a un código QR, que OpenCV reconoce muy rápido. Al nuestro le tocó el **ID 3** del diccionario `DICT_4X4_50`.
+
+<figure markdown>
+  ![Marcador ArUco ID 3](../recursos/imgs/PF_aruco_id3.png){ width="200" }
+  <figcaption>Figura 1. Nuestro marcador: ArUco DICT_4X4_50, ID 3.</figcaption>
+</figure>
+
+Lo imprimimos en papel mate de **7.2 × 7.2 cm**, con su borde blanco, pegado plano sobre el carro y con el borde superior hacia el frente. De ese marcador el programa saca:
+
+* **Posición:** el centro del marcador (promedio de sus 4 esquinas).
+* **Hacia dónde apunta (heading):** la dirección del centro hacia el punto medio del borde superior.
+
+![Pose con ArUco](../recursos/imgs/PF_pose_aruco.jpg)
+*Figura 2. Cómo se obtiene la pose del carro con las esquinas del marcador (fuente: presentación "Visión 101: Aplicaciones proyecto").*
+
+!!! info "Distancias en centímetros"
+    Como sabemos que el marcador mide 7.2 cm, el programa calcula **cuántos píxeles equivalen a un centímetro**. Así todas las distancias se ajustan en cm y funcionan igual aunque la cámara esté más alta o más baja:
+    
+    $$
+    \text{px/cm} = \sqrt{\frac{\text{área del marcador en px}^2}{7.2 \times 7.2\ \text{cm}^2}}
+    $$
+
+### 2. La pelota: color verde + forma redonda
+
+La pelota no lleva marcador, así que se busca por color. Se usa el espacio de color **HSV**, que separa el color (H) del brillo (V), y por eso aguanta mejor los cambios de luz.
+
+```mermaid
+flowchart LR
+    A["Imagen<br/>de la cámara"] --> B["Pasar<br/>a HSV"]
+    B --> C["Máscara:<br/>solo lo verde"]
+    C --> D["Limpiar:<br/>rellenar huecos<br/>y quitar puntos"]
+    D --> E{"¿La mancha<br/>es redonda?"}
+    E -- sí --> F["✅ Centro (x, y)<br/>de la pelota"]
+    E -- no --> G["Se descarta"]
+```
+
+1. **HSV:** se suaviza la imagen y se convierte a HSV.
+2. **Máscara verde:** queda en blanco solo lo que está dentro del rango de verde.
+3. **Limpieza:** primero un **cierre** para rellenar los huecos y unir los pedazos de la pelota que dejan los brillos o sombras, y después una **apertura** para quitar los puntos sueltos del fondo.
+4. **Forma:** de todas las manchas verdes, solo se acepta la que es **redonda**. Así otras cosas verdes de la cancha no se confunden con la pelota.
+5. **Centro:** se calcula el centro de la mancha.
+
+!!! tip "Calibración con un clic"
+    Para no ajustar los colores a mano, basta con **hacer clic sobre la pelota**: el programa mide su color, tamaño y forma y ajusta todo solo. Con la tecla `g` se guarda en `calibracion.json` y se carga sola la siguiente vez.
+
+## Control: del error al movimiento
+
+### Los dos errores
+
+Con la posición del carro y la del objetivo (el marcador ID 0 o la pelota), el programa calcula dos errores:
+
+![Errores](../recursos/imgs/PF_errores.jpg)
+*Figura 3. Error de distancia y error de ángulo (fuente: presentación "Visión 101: Aplicaciones proyecto").*
+
+| Error | Pregunta que responde | Controla |
+|---|---|---|
+| `e_dist` | ¿Qué tan **lejos** está el carro del objetivo? | La velocidad de avance \(v\) |
+| `e_ang` | ¿Qué tan **chueco** está el carro respecto al objetivo? | La velocidad de giro \(w\) |
+
+$$
+e_{dist} = \sqrt{(x_o - x_c)^2 + (y_o - y_c)^2}
+\qquad
+e_{ang} = \operatorname{atan2}\big(\sin(\alpha - \theta),\ \cos(\alpha - \theta)\big),\quad \alpha = \operatorname{atan2}(y_o - y_c,\ x_o - x_c)
+$$
+
+!!! warning "Por qué se normaliza el ángulo"
+    El error de ángulo siempre se deja entre −180° y 180°. Sin esto, un error de 350° haría que el carro diera la vuelta larga en lugar de girar 10° hacia el otro lado.
+
+### Dos PID y mezcla de ruedas
+
+Cada error entra a su propio PID: uno calcula cuánto **girar** (\(w\)) y otro cuánto **avanzar** (\(v\)). Después se combinan en la velocidad de cada rueda:
+
+$$
+\text{izq} = v - w \qquad \text{der} = v + w
+$$
+
+El carro no tiene volante: gira porque una rueda va más rápido que la otra. Si las dos van igual, avanza recto.
+
+### Cómo decide en cada cuadro (N1 y N2)
+
+```mermaid
+flowchart TD
+    A["Posición del carro<br/>y del objetivo"] --> B["Calcular e_dist y e_ang"]
+    B --> C{"¿Está cerca?"}
+    C -- no --> D["Avanza y gira con los PID<br/>(si está muy chueco, avanza menos)"]
+    C -- sí --> E{"¿Está de frente?"}
+    E -- no --> F["Se queda en su lugar<br/>y solo gira"]
+    E -- sí --> G{"¿Qué nivel?"}
+    G -- N1 --> H["🛑 Se detiene"]
+    G -- N2 --> I["⚽ Empuja la pelota<br/>corrigiendo el giro"]
+```
+
+Lo que le agregamos al control básico:
+
+* **Llegar de frente:** solo cuenta como "llegó" si está cerca **y** apuntando al objetivo. Así empuja la pelota con el centro del frente y no con una esquina.
+* **Avance suave:** entre más chueco está el carro, más lento avanza; si está muy chueco, solo gira.
+* **Empujar (N2):** al llegar de frente a la pelota no se detiene, sigue empujándola y corrigiendo para no perderla.
+
+### N3: estrategia para anotar
+
+Para meter gol no basta con ir a la pelota: si el carro llega por el lado equivocado, la mete en su propia portería. Por eso primero se coloca **detrás de la pelota** y luego empuja hacia la portería (que se marca con clic derecho).
+
+| Punto | Dónde está | Para qué sirve |
+|---|---|---|
+| **A** | Detrás de la pelota, en línea con la portería | Lugar desde donde se empieza a empujar |
+| **W** | A un lado de la pelota | Rodearla si está en medio del camino hacia A |
+| **E** | Más allá de la pelota, hacia la portería | Hacia donde se empuja |
+
+```mermaid
+stateDiagram-v2
+    [*] --> APROXIMAR
+    APROXIMAR --> RODEAR: la pelota estorba
+    APROXIMAR --> EMPUJAR: detrás y alineado
+    RODEAR --> IR_A: ya rodeó la pelota
+    IR_A --> EMPUJAR: detrás y alineado
+    IR_A --> APROXIMAR: la pelota se movió
+    EMPUJAR --> APROXIMAR: se desalineó
+    EMPUJAR --> [*]: ¡GOL!
+```
+
+## Firmware del ESP32
+
+El ESP32 corre [`carro_futbol.ino`](https://github.com/Josepablo-png/Planeta-vegeta-/blob/main/ProyectoFinal/carro_futbol/carro_futbol.ino). Tiene dos modos que se eligen con una constante: `MODO_AUTONOMO 1` (obedece a la laptop por **Bluetooth Classic**, el del Proyecto Final) y `MODO_AUTONOMO 0` (control de Xbox, el del Proyecto 1). En Windows se empareja con el nombre `CarroFutbol_ID3`.
+
+```mermaid
+flowchart LR
+    A["Llega un mensaje<br/>por Bluetooth"] --> B{"¿Qué es?"}
+    B -- "M,izq,der" --> C["Ajusta la velocidad<br/>de cada rueda"]
+    B -- "S" --> D["Alto"]
+    B -- "K" --> E["Patada<br/>con el servo"]
+    F{"¿Pasaron 500 ms<br/>sin mensajes?"} -- sí --> G["🛑 FAILSAFE:<br/>alto total"]
+```
+
+| Función | Qué hace |
+|---|---|
+| **Failsafe** | Si pasan **500 ms** sin mensajes, las ruedas se detienen y el LED parpadea. Con mensajes llegando, el LED queda fijo |
+| PWM mínimo | Cualquier velocidad distinta de 0 se ajusta para no bajar de 110, porque con menos los motores no arrancan |
+| Rampa | La velocidad sube poco a poco (15 unidades cada 10 ms); frenar es inmediato |
+| Ajustes de ruedas | Corrige en software qué salida del puente H es cada rueda, su sentido y su balance |
+| Diagnóstico | Por el Monitor Serie describe cada movimiento en palabras ("AVANZA RECTO", "GIRA EN SU SITIO A LA DERECHA"…) y avisa si el último reinicio fue por bajo voltaje |
+
+??? note "Conexiones del ESP32 (clic para ver)"
+
+    | Función | Pin del ESP32 | Pin del componente |
+    |---|---|---|
+    | PWM motor A | GPIO14 | PWMA (TB6612FNG) |
+    | Dirección motor A | GPIO27 / GPIO26 | AIN1 / AIN2 |
+    | Dirección motor B | GPIO25 / GPIO33 | BIN1 / BIN2 |
+    | PWM motor B | GPIO32 | PWMB |
+    | Standby del driver | GPIO4 | STBY |
+    | Señal del servo | GPIO13 | Señal (SG90) |
+    | LED indicador | GPIO2 | LED integrado |
+
+## Seguridad
+
+| Medida | Cómo funciona |
+|---|---|
+| Arranca detenido | El carro solo se mueve cuando se elige un nivel |
+| Paro desde la PC | `ESPACIO` lo detiene de inmediato |
+| Failsafe | Sin mensajes durante 500 ms, el ESP32 frena solo |
+| Sin imagen o sin objetivo | Si la cámara se corta o no se ve el carro, el objetivo o la pelota, la velocidad es 0 |
+| Reconexión | Si el Bluetooth se cae y vuelve, el programa pasa a paro por seguridad |
+| Al salir | Siempre manda `S`: nunca se deja el carro andando |
+
+## Parámetros
+
+Todo se ajusta en vivo con deslizadores en dos ventanas ("Controles: vision" y "Controles: control"). Estos son los valores con los que arranca el programa:
+
+| Parámetro | Valor |
+|---|---|
+| ID del carro / ID del objetivo | 3 / 0 |
+| Color de la pelota (HSV) | H 35–85, S ≥ 80, V ≥ 50 |
+| PID de giro | Kp = 120, Ki = 0, Kd = 8 |
+| PID de avance | Kp = 6.0 por cm, Ki = 0, Kd = 0 |
+| Distancia para "llegó" | 15 cm |
+| Ángulo para "de frente" | menos de 8° |
+| Velocidad al empujar | 150 de 255 |
+
+??? note "Todos los parámetros (clic para ver)"
+
+    | Parámetro | Valor |
+    |---|---|
+    | Diccionario ArUco | `DICT_4X4_50` |
+    | Tamaño del marcador | 7.2 × 7.2 cm |
+    | Limpieza de la máscara | Cierre 9 px, apertura 3 px, área mínima 150 px² |
+    | Forma de la pelota | Circularidad ≥ 0.75, relleno ≥ 0.70 |
+    | Límites de los PID | Giro 180, avance 200 |
+    | Umbral de aproximación (N3) | 18 cm |
+    | Distancia del punto A detrás de la pelota | 20 cm |
+    | Radio para rodear la pelota | 22 cm |
+    | Gira primero si el error es mayor a | 30° |
+    | Ángulo de empuje (N3) | 35° |
+    | Signo de giro | −1 |
+    | Resolución de trabajo | 640 × 480 |
+    | PWM mínimo (firmware) | 110 |
+    | Failsafe (firmware) | 500 ms |
+
+!!! note "FPS y latencia"
+    No los medimos. El programa muestra los FPS en pantalla y guarda un registro (`log.csv`) de cada ciclo, pero no hicimos las mediciones de latencia que pedía la práctica.
+
+## Pruebas y resultados
+
+Las pruebas las hicimos usando **el celular como cámara con la app DroidCam**, conectado por Wi-Fi a la laptop.
+
+!!! failure "Torneo"
+    El carro **no funcionó en el torneo**: la conexión a internet del lugar no nos dejó mantener el enlace entre la cámara del celular y la laptop.
+
+!!! success "Demostración con la maestra"
+    Después le mostramos el carro a la maestra con nuestra propia conexión y **funcionó correctamente, cumpliendo N1 (navegar), N2 (cazar la pelota) y N3 (anotar)**.
+
+### Video de funcionamiento
+
+<iframe width="315" height="560" src="https://www.youtube.com/embed/LCi0_zI_6mM" title="Proyecto Final: Carro Autónomo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+[Ver el video en YouTube](https://www.youtube.com/shorts/LCi0_zI_6mM)
+
+## Bitácora de fallas
+
+| ¿Qué falló? | ¿Cómo lo encontramos? | ¿Cómo lo resolvimos? |
+|---|---|---|
+| La conexión entre la cámara y el carro era muy difícil de mantener | El video se trababa o se atrasaba y el Bluetooth se desconectaba mientras el carro navegaba | Hicimos que la cámara y el Bluetooth trabajaran por separado, que el programa se reconecte solo y que al reconectar se detenga. Aun así, en el torneo la red no nos dejó conectar |
+| Uno de los motores no respondía bien | El carro no avanzaba derecho y una rueda no reaccionaba a los comandos | Encontramos que, sin querer, habíamos soldado mal unos cables. Revisamos las conexiones y las volvimos a soldar |
+
+**Otros ajustes que quedaron en el código:**
+
+* Si el Bluetooth se atrasa, los mensajes viejos se descartan en lugar de trabar el programa.
+* Las ruedas estaban cruzadas e invertidas respecto al puente H; se corrigió en el firmware.
+* La rueda izquierda iba un poco más rápido; se balanceó al 90 %.
+* Con velocidades bajas los motores no arrancaban; se fijó un PWM mínimo de 110.
+* Para no confundir otras cosas verdes con la pelota, solo se aceptan manchas redondas.
+
+## Requisitos vs resultados
+
+| # | Requisito | ¿Se cumplió? |
+|---|---|---|
+| R1 | Detecta el marcador ArUco del equipo (posición y orientación) en video en vivo | ✅ Sí |
+| R2 | El carro navega de forma autónoma a un objetivo y se detiene (N1) | ✅ Sí |
+| R3 | Detecta la pelota por color (HSV); la pelota no lleva marcador | ✅ Sí |
+| R4 | Cero intervención humana en modo autónomo | ✅ Sí, en la demostración con la maestra |
+| R5 | Failsafe: sin comandos en ≤ 1 s, alto total | ✅ Sí (se detiene a los 500 ms) |
+| R6 | Paro desde la PC con una tecla | ✅ Sí (`ESPACIO`) |
+| R7 | Marcador plano y horizontal, ≥ 5 cm por lado, con borde blanco y el borde superior al frente | ✅ Sí (7.2 cm) |
+| R8 | Parámetros documentados: ganancias PID, rangos HSV, FPS y latencia | ⚠️ Parcial: FPS y latencia no se midieron |
+
+## Código
+
+| Archivo | Qué es |
+|---|---|
+| [`ProyectoFinal/proyecto_final.py`](https://github.com/Josepablo-png/Planeta-vegeta-/blob/main/ProyectoFinal/proyecto_final.py) | Programa de la laptop: visión, PID y envío de mensajes |
+| [`ProyectoFinal/carro_futbol/carro_futbol.ino`](https://github.com/Josepablo-png/Planeta-vegeta-/blob/main/ProyectoFinal/carro_futbol/carro_futbol.ino) | Firmware del ESP32 |
+| [`ProyectoFinal/README.md`](https://github.com/Josepablo-png/Planeta-vegeta-/blob/main/ProyectoFinal/README.md) | Instrucciones de uso |
+
+```bash
+pip install opencv-contrib-python numpy pyserial
+python proyecto_final.py --puerto COM5 --fuente 192.168.1.50   # IP que muestra DroidCam
+```
+
+| Tecla | Acción |
+|---|---|
+| `1` / `2` / `3` | Nivel N1 / N2 / N3 |
+| `ESPACIO` | Paro |
+| `k` | Patear |
+| Clic izquierdo sobre la pelota | Calibrar la pelota |
+| Clic derecho | Marcar la portería |
+| `g` | Guardar calibración |
+| `q` | Salir |
+
+## Lecciones aprendidas
+
+1. **La conexión es parte del sistema:** el mejor código no sirve si la cámara y el carro no se pueden comunicar. Hay que probar en las condiciones del lugar y tener un plan B (por ejemplo, una red propia o una cámara USB).
+2. **Revisar las soldaduras antes de culpar al código:** una mala soldadura hizo que un motor no respondiera, y eso parecía un problema de control.
+3. **Medir mientras se prueba:** no registramos FPS ni latencia, y son datos que ayudan a entender por qué el carro oscila o reacciona tarde.
+
+## Reflexiones individuales
+
+=== "Daniel"
+
+    **Daniel Alejandro Trejo Macías**
+
+    Este proyecto me hizo ver la diferencia entre que algo funcione en la mesa y que funcione en la cancha. En el Proyecto 1 todo dependía de quien manejaba; aquí el carro tenía que decidir solo, y cada error se notaba de inmediato. Lo que más me costó fue entender cómo el error de ángulo se convierte en giro y por qué hay que normalizarlo; cuando lo vi en pantalla con la flecha del heading, por fin tuvo sentido. Me quedo con la frustración del torneo, porque sabíamos que el carro funcionaba y la conexión no nos dejó demostrarlo, pero también con la satisfacción de verlo funcionar frente a la maestra. Para la próxima llevaría siempre un plan B para la conexión.
+
+=== "Carlos Mario"
+
+    **Carlos Mario Díaz Moscoso**
+
+    Lo que más aprendí fue a no confiar en que el hardware está bien solo porque ya funcionó antes. Pasamos tiempo buscando el problema en el código cuando en realidad era una soldadura mal hecha que hacía que un motor no respondiera. También me gustó trabajar con la visión: ver la máscara de la pelota y ajustar los deslizadores hasta que solo quedara la pelota hizo que entendiera mucho mejor qué hace cada paso. Si lo volviera a hacer, revisaría todas las conexiones antes de empezar a ajustar el control y mediría la latencia desde el principio.
+
+=== "Johan"
+
+    **Johan Mauricio Cerqueda Rojas**
+
+    Este proyecto me enseñó lo importante que es la comunicación entre las partes de un sistema, y no solo entre nosotros como equipo. La cámara, la laptop y el carro tenían que hablar todo el tiempo, y cuando una conexión fallaba, todo lo demás dejaba de servir. Usar el celular con DroidCam fue una solución práctica para probar en cualquier lugar, pero también nos hizo depender de la red. Me quedo con haber entendido cómo funciona un lazo de control real: medir, calcular, actuar y volver a medir. Aunque en el torneo no salió, me siento contento de que al final el carro hiciera lo que tenía que hacer.
+
+=== "Jose Pablo"
+
+    **Jose Pablo Sánchez Guerrero**
+
+    Para mí lo más interesante fue ver cómo todo lo que vimos en el semestre se juntaba en un solo proyecto: el carro del Proyecto 1, el PID, la visión con OpenCV y el Bluetooth. Me tocó ver de cerca la parte del programa y aprendí que gran parte del trabajo no es hacer que el carro se mueva, sino que sea seguro: que arranque detenido, que se pare si se pierde la conexión y que nunca se quede andando solo. La experiencia del torneo fue difícil, porque el carro no funcionó por la conexión, pero cuando se lo mostramos a la maestra funcionó perfectamente, y eso me dejó tranquilo. Me llevo la lección de probar siempre en las condiciones reales antes del día importante.
+
+=== "Abraham"
+
+    **Abraham Ramírez García**
+
+    Lo que más me sorprendió fue lo mucho que influye el ambiente en un sistema con cámara: la luz cambiaba los colores de la pelota y la red decidía si el carro podía o no recibir órdenes. Por eso me pareció muy útil que el programa pudiera calibrar la pelota con un clic y guardar la calibración. También aprendí a trabajar con más paciencia, porque muchas veces el problema no estaba donde creíamos, como pasó con los cables mal soldados. Me hubiera gustado que en el torneo saliera bien, pero el proyecto me dejó claro cómo se integran la mecánica, la electrónica y la programación en un robot autónomo.
+
+*Nota: se utilizó IA como apoyo para la estructura y redacción de este reporte. Las figuras 2 y 3 provienen de la presentación "Visión 101: Aplicaciones proyecto" de la materia.*

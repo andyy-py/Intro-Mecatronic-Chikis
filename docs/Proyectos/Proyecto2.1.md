@@ -615,7 +615,16 @@ class ControlPulsos:
 <br>
 
 ## Reflexión individual
-Cada integrante entrega 1 página por separado (no entregarla descuenta 10 pts a ese integrante). Sugerencia de estructura: qué parte hizo, qué aprendió, qué haría distinto y cómo explicaría la visión en sus propias palabras.
+**ANDY** <br>
+Con este proyecto aprendí mucho más de lo que esperaba sobre cómo se arma un carro desde cero. Aprendí a soldar con el cautín y cómo se conectan y trabajan en conjunto todos los componentes: el ESP32, el driver de motores, los motores y la alimentación. Antes veía cada pieza por separado; ahora entiendo cómo se comunican entre sí y por qué cada conexión importa.
+<br>
+Lo que más me dejó claro la importancia de cuidar los detalles fue un error de soldadura. Al soldar los cables de los motores al revés se invirtió la polaridad, y eso hizo que el carro girara hacia el lado contrario y que pareciera que su "frente" estaba al revés. Pasé tiempo pensando que era un problema del programa. Aprendí que un detalle físico puede cambiar todo el comportamiento y que conviene revisar primero lo físico antes de culpar al código. También aprendí que ese tipo de error se puede corregir de varias formas más sencillas que rehacer todo: volver a soldar o invertir el sentido del motor desde la programación.
+<br>
+Entendí también por qué la programación es tan importante: el carro solo obedece, y todo lo que "piensa" (ver la pelota, decidir hacia dónde ir, esquivar al rival) lo decide el programa de la computadora. Ver cómo cada parámetro cambia lo que hace el carro me ayudó a entender cómo funciona un sistema que percibe y actúa.
+<br>
+Este proyecto lo desarrollé con apoyo de Claude, una herramienta de inteligencia artificial. Me ayudó a escribir el código y a resolver las fallas, y yo probé el carro, soldé, calibré y reporté lo que pasaba para ir corrigiendo. Por eso me comprometo a poder explicar con mis propias palabras cómo funciona cada parte, incluida la visión.
+<br>
+Si lo hiciera de nuevo, revisaría el cableado desde el principio, probaría los motores antes de armar todo y guardaría una versión que funcione antes de hacer cambios.
 
 ## Resultado Final
 

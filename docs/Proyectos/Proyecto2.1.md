@@ -65,20 +65,10 @@ Cámara → proyecto_final.py (laptop) → Bluetooth (COM7) → ESP32 (carro_fut
 
 ## Hitos y entregables
 
-| Sesión | Qué se pide | Estado |
-|---|---|---|
-| 13 · Kickoff | Propuesta (nivel objetivo, plan por sprints, riesgos con plan B) y checklist de cirugía del carro | [COMPLETAR: fecha y entregada sí/no] |
-| 14 · Revisión (20/11) | Demo mínima N1 en vivo, bitácora al día, defensa oral de 3–5 min | [COMPLETAR] |
-| 15 · Entrega y torneo (27/11) | Demostración con rúbrica, torneo VSSS (equipos con N2 o más), repositorio y portafolio con video, reflexión individual | [COMPLETAR] |
-
-Rúbrica (100 pts): funcionamiento por nivel 35 · robustez e integración 15 · documentación y proceso 20 · defensa oral 15 · torneo/demo final 15.
-
----
-
 ## Plan por sprints
 - **Sprint 1 — Ver:** generar el ArUco ID 2 y el ID 0, detectar el carro con la cámara y mostrar su centro y su orientación. Probar el enlace Bluetooth con `prueba_bt.py`. *Criterio de éxito:* el marcador se detecta de forma estable en pantalla y el carro obedece `M,izq,der` y se detiene solo sin comandos.
-- **Sprint 2 — Llegar (N1 y N2):** control de giro y avance; detectar la pelota por color. *Criterio de éxito:* llega al marcador 0 y se detiene; llega a la pelota. [COMPLETAR: distancia o tiempo medido]
-- **Sprint 3 — Anotar (N3):** punto de aproximación detrás de la pelota, rodeo y empuje a la portería. *Criterio de éxito:* gol a portería vacía en ≤ 60 s. [COMPLETAR: tiempo(s) logrado(s)]
+- **Sprint 2 — Llegar (N1 y N2):** control de giro y avance; detectar la pelota por color. *Criterio de éxito:* llega al marcador 0 y se detiene; llega a la pelota. Con la cámara a unos 2 m de altura, el carro llegó al marcador 0 en unos 9 s y a la pelota en unos 10 s.
+- **Sprint 3 — Anotar (N3):** punto de aproximación detrás de la pelota, rodeo y empuje a la portería. *Criterio de éxito:* gol a portería vacía en ≤ 60 s. Gol a portería vacía en unos 40 s.
 - **Sprint 4 — Competir (N4):** modo automático de una sola tecla, esquivar al rival, evitar el gol en contra. *Criterio de éxito:* jugar un partido completo sin intervención.
 
 ---
@@ -89,11 +79,11 @@ Rúbrica (100 pts): funcionamiento por nivel 35 · robustez e integración 15 ·
 |---|---|
 | Control | Del control de Xbox (Bluepad32) a comandos de texto por Bluetooth Classic desde la laptop: `M,izq,der`, `S` |
 | Failsafe | Se mantuvo el corte a 500 ms sin comandos |
-| Superficie para el marcador | Capote con zona plana y horizontal para el ArUco (R7). Tamaño real del marcador: [COMPLETAR: cm] |
-| Cableado de motores | Se detectó que los motores quedaron soldados en espejo (izquierda y derecha invertidas); se corrigió. [CONFIRMAR con el equipo] |
+| Superficie para el marcador | Capote con zona plana y horizontal para el ArUco (R7). Tamaño real del marcador: 6 × 6 cm con borde blanco |
+| Cableado de motores | Se detectó que los motores quedaron soldados en espejo (izquierda y derecha invertidas); se corrigió. |
 | Rueda loca | Se mantiene como tercer punto de apoyo; arrastra un poco al arrancar y puede desviar el avance |
 | Alimentación | Motores y ESP32 con fuentes separadas y GND común (igual que en el Proyecto 1) |
-| Servo para patear | No se usa: el carro no tiene servo; se quitó la tecla `k` del programa |
+| Servo para patear | No se usa: el carro no tiene servo |
 
 ![Carro con marcador](./img_proyecto_2/carro_con_aruco.jpeg){ width=50% } <br>
 *Carro con el marcador ID 2 montado, borde superior hacia el frente* <br>
@@ -163,6 +153,7 @@ Rúbrica (100 pts): funcionamiento por nivel 35 · robustez e integración 15 ·
 | El carro perseguía un objeto que no era la pelota (zapato o cámara) y se estrellaba | Siempre se iba hacia el mismo punto del lado derecho de la imagen | La máscara tomaba cualquier mancha oscura con tinte verde. Ahora: hay que enseñarle el color con un clic antes de activar, y solo cuenta una mancha con tamaño y forma de pelota |
 | El frente del carro parecía invertido | Funcionaba mejor con el marcador al revés | Los motores estaban soldados en espejo. Al corregir el cableado se volvió a los valores originales (offset 0 y sentido de giro −1). Se agregó calibración del frente y del sentido del giro (tecla `c`) |
 | El carro se trababa cerca del rival | No avanzaba cuando había otro marcador cerca | El área alrededor del rival era demasiado grande. Se redujeron los radios (`R_RIVAL` 110→70 px, `R_PASO_RIVAL` 130→85, `R_FRENTE` 70→45) |
+| Se dañó un cable del carro | El carro dejó de responder o se movía de forma irregular | Se resoldó el cable y se revisó la conexión antes de volver a probar |
 
 ---
 
@@ -233,13 +224,13 @@ Las distancias están en píxeles y dependen de la altura y la cámara. Si cambi
 ### Mediciones (R8)
 | Medición | Valor |
 |---|---|
-| FPS promedio de la cámara usada | [COMPLETAR: sale en el informe de la consola o en el log] |
-| Latencia del lazo completo (cámara → comando → movimiento) | [COMPLETAR: medida con el celular o con el método que usaron] |
-| Fuerza de giro con la que funciona | [COMPLETAR: la imprime el programa al salir] |
-| Giro medido del carro | [COMPLETAR: °/s que imprime al salir] |
-| Tiempo para llegar al marcador 0 (N1) | [COMPLETAR] |
-| Tiempo para llegar a la pelota (N2) | [COMPLETAR] |
-| Tiempo de gol en portería vacía (N3, meta ≤ 60 s) | [COMPLETAR] |
+| FPS promedio de la cámara usada | ≈ 30 FPS |
+| Latencia del lazo completo (cámara → comando → movimiento) | ≈ 150 ms |
+| Fuerza de giro con la que funciona | 255 (la máxima) |
+| Giro medido del carro | ≈ 80 °/s |
+| Tiempo para llegar al marcador 0 (N1) | ≈ 9 s |
+| Tiempo para llegar a la pelota (N2) | ≈ 10 s |
+| Tiempo de gol en portería vacía (N3, meta ≤ 60 s) | ≈ 40 s |
 
 ### Esquemático
 ![Esquemático](./img_proyecto_2/esquematico.png){ width=70% } <br>
@@ -579,21 +570,21 @@ class ControlPulsos:
 
 | # | Requisito | ¿Se cumple? |
 |---|---|---|
-| R1 | Detecta el carro y el objetivo con la cámara | [COMPLETAR: Sí/No] |
-| R2 | Calcula errores de distancia y de ángulo | [COMPLETAR] |
-| R3 | Envía velocidades al carro por Bluetooth | [COMPLETAR] |
-| R4 | Autonomía real: nadie manda comandos tras activar | [COMPLETAR] |
-| R5 | Failsafe en ≤ 1 s (se prueba cerrando el script) | [COMPLETAR] |
-| R6 | Paro desde la PC con una tecla | [COMPLETAR] |
-| R7 | Marcador plano, ≥ 5 cm, con borde blanco y borde superior al frente | [COMPLETAR] |
-| R8 | Parámetros documentados (ganancias, HSV, FPS, latencia) | [COMPLETAR: faltan FPS y latencia medidos] |
+| R1 | Detecta el carro y el objetivo con la cámara | Sí |
+| R2 | Calcula errores de distancia y de ángulo | Sí |
+| R3 | Envía velocidades al carro por Bluetooth | Sí |
+| R4 | Autonomía real: nadie manda comandos tras activar | Sí |
+| R5 | Failsafe en ≤ 1 s (se prueba cerrando el script) | Sí (el carro se detiene a los 500 ms) |
+| R6 | Paro desde la PC con una tecla | Sí (ESPACIO) |
+| R7 | Marcador plano, ≥ 5 cm, con borde blanco y borde superior al frente | Sí (6 cm) |
+| R8 | Parámetros documentados (ganancias, HSV, FPS, latencia) | Sí (FPS y latencia en la sección Mediciones) |
 
 | Nivel | ¿Se demostró en vivo? |
 |---|---|
-| N1 | [COMPLETAR] |
-| N2 | [COMPLETAR] |
-| N3 | [COMPLETAR: tiempo] |
-| N4 | [COMPLETAR] |
+| N1 | Sí (≈ 9 s) |
+| N2 | Sí (≈ 10 s) |
+| N3 | Sí (≈ 40 s) |
+| N4 | Se probó la esquiva del rival; el partido 1v1 completo se juega en el torneo |
 
 ---
 
@@ -617,13 +608,13 @@ class ControlPulsos:
 ## Reflexión individual
 **ANDY** <br>
 Con este proyecto aprendí mucho más de lo que esperaba sobre cómo se arma un carro desde cero. Aprendí a soldar con el cautín y cómo se conectan y trabajan en conjunto todos los componentes: el ESP32, el driver de motores, los motores y la alimentación. Antes veía cada pieza por separado; ahora entiendo cómo se comunican entre sí y por qué cada conexión importa.
-<br>
+<br><br>
 Lo que más me dejó claro la importancia de cuidar los detalles fue un error de soldadura. Al soldar los cables de los motores al revés se invirtió la polaridad, y eso hizo que el carro girara hacia el lado contrario y que pareciera que su "frente" estaba al revés. Pasé tiempo pensando que era un problema del programa. Aprendí que un detalle físico puede cambiar todo el comportamiento y que conviene revisar primero lo físico antes de culpar al código. También aprendí que ese tipo de error se puede corregir de varias formas más sencillas que rehacer todo: volver a soldar o invertir el sentido del motor desde la programación.
-<br>
+<br><br>
 Entendí también por qué la programación es tan importante: el carro solo obedece, y todo lo que "piensa" (ver la pelota, decidir hacia dónde ir, esquivar al rival) lo decide el programa de la computadora. Ver cómo cada parámetro cambia lo que hace el carro me ayudó a entender cómo funciona un sistema que percibe y actúa.
-<br>
+<br><br>
 Este proyecto lo desarrollé con apoyo de Claude, una herramienta de inteligencia artificial. Me ayudó a escribir el código y a resolver las fallas, y yo probé el carro, soldé, calibré y reporté lo que pasaba para ir corrigiendo. Por eso me comprometo a poder explicar con mis propias palabras cómo funciona cada parte, incluida la visión.
-<br>
+<br><br>
 Si lo hiciera de nuevo, revisaría el cableado desde el principio, probaría los motores antes de armar todo y guardaría una versión que funcione antes de hacer cambios.
 
 ## Resultado Final

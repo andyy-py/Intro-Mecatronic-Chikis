@@ -1,0 +1,2593 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Curso de Introducción a la Mecatrónica — IBERO Puebla">
+      
+      
+      
+      
+        <link rel="prev" href="../Proyecto1.2/">
+      
+      
+        <link rel="next" href="../Proyecto2.2/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Proyecto 2 - Andy, Fran - Introducción a la Mecatrónica</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.5.2/css/all.css">
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#futbol-autonomo-con-vision-por-computadora" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Introducción a la Mecatrónica" class="md-header__button md-logo" aria-label="Introducción a la Mecatrónica" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Introducción a la Mecatrónica
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Proyecto 2 - Andy, Fran
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="purple" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Introducción a la Mecatrónica" class="md-nav__button md-logo" aria-label="Introducción a la Mecatrónica" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Introducción a la Mecatrónica
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prácticas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Prácticas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Practicas/Practica1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Practicas/Practica2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Practicas/Practica3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Practicas/Practica4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Practicas/Practica5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Practicas/Practica6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Practicas/Practica7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Practicas/Practica8.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyectos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proyectos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Proyecto1.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto 1 - Andy, Fran
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Proyecto1.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto 1 - Johan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto 2 - Andy, Fran
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto 2 - Andy, Fran
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objetivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objetivo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Requisitos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#funcionales-rubrica-del-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funcionales (rúbrica del proyecto)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Niveles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Propios
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arquitectura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hitos-y-entregables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hitos y entregables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plan-por-sprints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan por sprints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checklist-de-cirugia-del-carro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checklist de cirugía del carro
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criterios-de-exito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Criterios de éxito
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BOM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analisis-de-riesgos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Análisis de riesgos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bitacora-de-fallas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bitácora de fallas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#readme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Readme
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Readme">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#instalacion-y-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalación y uso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protocolo-de-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocolo de comandos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#teclas-del-programa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teclas del programa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#como-funciona-la-vision-en-palabras-del-equipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cómo funciona la visión (en palabras del equipo)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parametros-r8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parámetros (R8)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mediciones-r8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mediciones (R8)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esquematico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esquemático
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codigo-del-carro-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Código del carro (firmware)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codigo-del-control-extracto-de-proyecto_finalpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Código del control (extracto de proyecto_final.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#video-de-demostracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Video de demostración
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requisitos-vs-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos vs. resultados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lecciones-aprendidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lecciones aprendidas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reflexion-individual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reflexión individual
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resultado-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultado Final
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Proyecto2.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto 2 - Johan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflexiones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reflexiones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Reflexiones/VisionMecatronicaAndy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision Mecatronica, Andy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Reflexiones/VisionMecatronicaJohan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision Mecatronica, Johan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objetivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objetivo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Requisitos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#funcionales-rubrica-del-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Funcionales (rúbrica del proyecto)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#niveles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Niveles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Propios
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arquitectura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hitos-y-entregables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hitos y entregables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plan-por-sprints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan por sprints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checklist-de-cirugia-del-carro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checklist de cirugía del carro
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criterios-de-exito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Criterios de éxito
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BOM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analisis-de-riesgos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Análisis de riesgos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bitacora-de-fallas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bitácora de fallas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#readme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Readme
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Readme">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#instalacion-y-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalación y uso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protocolo-de-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocolo de comandos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#teclas-del-programa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teclas del programa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#como-funciona-la-vision-en-palabras-del-equipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cómo funciona la visión (en palabras del equipo)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parametros-r8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parámetros (R8)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mediciones-r8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mediciones (R8)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esquematico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esquemático
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codigo-del-carro-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Código del carro (firmware)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codigo-del-control-extracto-de-proyecto_finalpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Código del control (extracto de proyecto_final.py)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#video-de-demostracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Video de demostración
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requisitos-vs-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos vs. resultados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lecciones-aprendidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lecciones aprendidas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reflexion-individual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reflexión individual
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resultado-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultado Final
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="futbol-autonomo-con-vision-por-computadora">Fútbol autónomo con visión por computadora</h1>
+<h2 id="objetivo">Objetivo</h2>
+<p>Convertir el carro del Proyecto 1 (ESP32 + driver TB6612, controlado por Bluetooth) en un <strong>jugador de fútbol autónomo</strong>: una cámara ve la cancha, la computadora detecta el carro (marcador ArUco ID 2) y la pelota (color verde oscuro), decide qué hacer y le manda las velocidades de las ruedas por Bluetooth. Al final se demuestra en el torneo VSSS 1v1. Nivel objetivo: <strong>N4</strong> (jugar 1 contra 1), con <strong>N3</strong> (meter gol a portería vacía en ≤ 60 s) como meta mínima y <strong>N2</strong> (llegar a la pelota) como boleto al torneo.</p>
+<p><strong>Idea central:</strong> la computadora piensa y el carro obedece. La única decisión propia del ESP32 es el failsafe (sin comandos por 500 ms, se detiene).</p>
+<hr />
+<h2 id="requisitos">Requisitos</h2>
+<h3 id="funcionales-rubrica-del-proyecto">Funcionales (rúbrica del proyecto)</h3>
+<ul>
+<li><strong>R1–R3:</strong> el carro detecta su marcador y el objetivo con una cámara y calcula errores de distancia y de ángulo.</li>
+<li><strong>R4:</strong> autonomía real: tras activar, nadie manda comandos.</li>
+<li><strong>R5:</strong> failsafe: sin comandos en ≤ 1 s, alto total (se prueba cerrando el script).</li>
+<li><strong>R6:</strong> paro desde la PC con una tecla.</li>
+<li><strong>R7:</strong> marcador plano y horizontal, ≥ 5 cm por lado, con borde blanco y el borde superior al frente.</li>
+<li><strong>R8:</strong> parámetros documentados: ganancias, rangos HSV, FPS y latencia.</li>
+</ul>
+<h3 id="niveles">Niveles</h3>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>El carro logra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N1</td>
+<td>Llegar solo al marcador ID 0 y detenerse</td>
+</tr>
+<tr>
+<td>N2</td>
+<td>Llegar solo a la pelota, detectada por color</td>
+</tr>
+<tr>
+<td>N3</td>
+<td>Colocarse detrás de la pelota y empujarla a la portería en ≤ 60 s</td>
+</tr>
+<tr>
+<td>N4</td>
+<td>Jugar 1v1 autónomo contra otro carro (esquivarlo y no meter gol en contra)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="propios">Propios</h3>
+<ul>
+<li>Que el carro decida solo: configurar antes (color de pelota, porterías) y arrancar con <strong>una sola tecla</strong>.</li>
+<li>Que la cámara pueda cambiarse por la de la competencia sin tocar la lógica (índice de cámara o dirección de red).</li>
+<li>Que la configuración quede guardada (<code>config_partido.json</code>) y se pueda recalibrar el color en vivo con un clic.</li>
+</ul>
+<hr />
+<h2 id="arquitectura">Arquitectura</h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Cámara → proyecto_final.py (laptop) → Bluetooth (COM7) → ESP32 (carro_futbol.ino) → TB6612 → motores
+</span></code></pre></div>
+<p><img alt="Arquitectura" src="../img_proyecto_2/arquitectura.png" width="60%" /> <br>
+<em>Diagrama de bloques: la cámara y la decisión están en la laptop; el ESP32 solo ejecuta <code>M,izq,der</code> y detiene los motores si pasan 500 ms sin comandos</em> <br></p>
+<p><strong>Cómo decide el carro (modo partido automático, nivel 0):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Lo que ve</th>
+<th>Lo que hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pelota y portería</td>
+<td>Se coloca detrás de la pelota (la rodea si está en medio) y la empuja a la portería</td>
+</tr>
+<tr>
+<td>Pelota, sin portería</td>
+<td>Va hacia la pelota</td>
+</tr>
+<tr>
+<td>No ve la pelota</td>
+<td>Gira en pequeños pulsos buscándola</td>
+</tr>
+<tr>
+<td>Otro ArUco (rival)</td>
+<td>Lo esquiva; retrocede si queda muy cerca de frente o si se atasca</td>
+</tr>
+<tr>
+<td>La pelota entra a la portería</td>
+<td>Se detiene (gol o gol en contra)</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Diagrama de estados" src="../img_proyecto_2/estados.png" width="45%" /> <br>
+<em>Estados del modo automático: APROXIMAR, RODEAR, ENTRAR, EMPUJAR y BUSCAR</em> <br></p>
+<hr />
+<h2 id="hitos-y-entregables">Hitos y entregables</h2>
+<h2 id="plan-por-sprints">Plan por sprints</h2>
+<ul>
+<li><strong>Sprint 1 — Ver:</strong> generar el ArUco ID 2 y el ID 0, detectar el carro con la cámara y mostrar su centro y su orientación. Probar el enlace Bluetooth con <code>prueba_bt.py</code>. <em>Criterio de éxito:</em> el marcador se detecta de forma estable en pantalla y el carro obedece <code>M,izq,der</code> y se detiene solo sin comandos.</li>
+<li><strong>Sprint 2 — Llegar (N1 y N2):</strong> control de giro y avance; detectar la pelota por color. <em>Criterio de éxito:</em> llega al marcador 0 y se detiene; llega a la pelota. Con la cámara a unos 2 m de altura, el carro llegó al marcador 0 en unos 9 s y a la pelota en unos 10 s.</li>
+<li><strong>Sprint 3 — Anotar (N3):</strong> punto de aproximación detrás de la pelota, rodeo y empuje a la portería. <em>Criterio de éxito:</em> gol a portería vacía en ≤ 60 s. Gol a portería vacía en unos 40 s.</li>
+<li><strong>Sprint 4 — Competir (N4):</strong> modo automático de una sola tecla, esquivar al rival, evitar el gol en contra. <em>Criterio de éxito:</em> jugar un partido completo sin intervención.</li>
+</ul>
+<hr />
+<h2 id="checklist-de-cirugia-del-carro">Checklist de cirugía del carro</h2>
+<table>
+<thead>
+<tr>
+<th>Elemento del Proyecto 1</th>
+<th>Qué se hizo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control</td>
+<td>Del control de Xbox (Bluepad32) a comandos de texto por Bluetooth Classic desde la laptop: <code>M,izq,der</code>, <code>S</code></td>
+</tr>
+<tr>
+<td>Failsafe</td>
+<td>Se mantuvo el corte a 500 ms sin comandos</td>
+</tr>
+<tr>
+<td>Superficie para el marcador</td>
+<td>Capote con zona plana y horizontal para el ArUco (R7). Tamaño real del marcador: 6 × 6 cm con borde blanco</td>
+</tr>
+<tr>
+<td>Cableado de motores</td>
+<td>Se detectó que los motores quedaron soldados en espejo (izquierda y derecha invertidas); se corrigió.</td>
+</tr>
+<tr>
+<td>Rueda loca</td>
+<td>Se mantiene como tercer punto de apoyo; arrastra un poco al arrancar y puede desviar el avance</td>
+</tr>
+<tr>
+<td>Alimentación</td>
+<td>Motores y ESP32 con fuentes separadas y GND común (igual que en el Proyecto 1)</td>
+</tr>
+<tr>
+<td>Servo para patear</td>
+<td>No se usa: el carro no tiene servo</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Carro con marcador" src="../img_proyecto_2/carro_con_aruco.jpeg" width="50%" /> <br>
+<em>Carro con el marcador ID 2 montado, borde superior hacia el frente</em> <br></p>
+<hr />
+<h2 id="criterios-de-exito">Criterios de éxito</h2>
+<ul>
+<li>Cumplir R1–R8.</li>
+<li>Demostrar en vivo el mayor nivel posible (mínimo N2 para entrar al torneo).</li>
+<li>Operar con limpieza: arranque con una sola tecla y manos fuera.</li>
+<li>Tener la bitácora con ganancias, FPS, latencia y fallas con su solución.</li>
+</ul>
+<hr />
+<h2 id="bom">BOM</h2>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Cantidad</th>
+<th>Costo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Material del Proyecto 1 (ESP32, TB6612, motores, chasis, capote, batería)</td>
+<td>—</td>
+<td>[ver Proyecto 1]</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="analisis-de-riesgos">Análisis de riesgos</h2>
+<table>
+<thead>
+<tr>
+<th>Riesgo</th>
+<th>Plan B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El marcador se pierde por imagen borrosa o poca luz</td>
+<td>Bajar la velocidad máxima, tolerar pérdidas cortas (0.3 s) y subir la luz</td>
+</tr>
+<tr>
+<td>La luz del torneo cambia los colores</td>
+<td>Llegar temprano a recalibrar la pelota con un clic y revisar la máscara</td>
+</tr>
+<tr>
+<td>El carro no gira al arrancar (rozamiento)</td>
+<td>Auto-ajuste de la fuerza de giro y pulsos más largos</td>
+</tr>
+<tr>
+<td>El carro oscila de izquierda a derecha</td>
+<td>Control por pulsos: gira, se detiene, espera a la cámara y vuelve a decidir</td>
+</tr>
+<tr>
+<td>La cámara de la competencia es distinta</td>
+<td>Fuente de cámara configurable (número o dirección de red) y recalibrar el frente con la tecla <code>c</code></td>
+</tr>
+<tr>
+<td>Se cae el Bluetooth</td>
+<td>Failsafe de 500 ms en el carro; el programa reintenta reconectar</td>
+</tr>
+<tr>
+<td>Chocar con el rival o atascarse</td>
+<td>Esquivar al rival y retroceder 0.5 s</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<blockquote>
+<p><em>Noviembre 29 de 2026</em></p>
+</blockquote>
+<h2 id="bitacora-de-fallas">Bitácora de fallas</h2>
+<table>
+<thead>
+<tr>
+<th>¿Qué falló?</th>
+<th>¿Cómo lo encontraron?</th>
+<th>¿Cómo lo resolvieron?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pocos FPS y la imagen se atrasaba</td>
+<td>Se notaba retraso entre el movimiento real y la imagen, y el marcador se perdía</td>
+<td>Lectura de la cámara en un hilo aparte, formato MJPG y siempre usar el cuadro más reciente</td>
+</tr>
+<tr>
+<td>El marcador se perdía y el carro "prendía y apagaba"</td>
+<td>Parpadeos de la detección al moverse</td>
+<td>Tolerancia de 0.30 s a pérdidas cortas antes de detener</td>
+</tr>
+<tr>
+<td>El carro se movía sin que se le pidiera</td>
+<td>Al abrir el programa ya mandaba comandos</td>
+<td>Modo desactivado al inicio: solo se mueve con la tecla <code>A</code> y se detiene con ESPACIO</td>
+</tr>
+<tr>
+<td>Puerto Bluetooth incorrecto</td>
+<td>No conectaba</td>
+<td>Se usa el puerto COM saliente <code>COM7</code></td>
+</tr>
+<tr>
+<td>Pelota verde oscuro no se detectaba bien</td>
+<td>La máscara quedaba incompleta</td>
+<td>Rango HSV propio para verde oscuro y calibración con clic</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><em>Diciembre 2 de 2026</em></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>¿Qué falló?</th>
+<th>¿Cómo lo encontraron?</th>
+<th>¿Cómo lo resolvieron?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El carro oscilaba de derecha a izquierda sin centrarse</td>
+<td>Se veía en pantalla que giraba hacia un lado y luego al otro sin llegar a apuntar</td>
+<td>Latencia de la cámara más zona muerta de los motores producían oscilación. Se cambió a <strong>control por pulsos</strong>: giro corto, alto, espera a la cámara, y decide de nuevo</td>
+</tr>
+<tr>
+<td>El carro zumbaba pero no giraba</td>
+<td>Avanzaba bien pero con <code>a</code> las ruedas sonaban y no se movía</td>
+<td>Girar en el sitio necesita más fuerza que avanzar y la rampa del firmware se come los pulsos cortos. Se agregó auto-ajuste de la fuerza de giro (sube sola si el giro es menor de 3°)</td>
+</tr>
+<tr>
+<td>Se iba hacia un lado al avanzar</td>
+<td>Desviaba aunque el rumbo fuera correcto</td>
+<td>Corrección de rumbo mientras avanza y trim entre los motores (teclas <code>z</code> y <code>x</code>)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><em>Diciembre 3 de 2026</em></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>¿Qué falló?</th>
+<th>¿Cómo lo encontraron?</th>
+<th>¿Cómo lo resolvieron?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hacía falta una cámara tipo celular o de red</td>
+<td>La cámara de la competencia no es la de la laptop</td>
+<td>La fuente de cámara acepta un número (webcam) o una dirección de red; se probó el celular con Iriun Webcam y con la dirección de red del ejemplo de la profesora</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><em>Diciembre 4 de 2026</em></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>¿Qué falló?</th>
+<th>¿Cómo lo encontraron?</th>
+<th>¿Cómo lo resolvieron?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El carro perseguía un objeto que no era la pelota (zapato o cámara) y se estrellaba</td>
+<td>Siempre se iba hacia el mismo punto del lado derecho de la imagen</td>
+<td>La máscara tomaba cualquier mancha oscura con tinte verde. Ahora: hay que enseñarle el color con un clic antes de activar, y solo cuenta una mancha con tamaño y forma de pelota</td>
+</tr>
+<tr>
+<td>El frente del carro parecía invertido</td>
+<td>Funcionaba mejor con el marcador al revés</td>
+<td>Los motores estaban soldados en espejo. Al corregir el cableado se volvió a los valores originales (offset 0 y sentido de giro −1). Se agregó calibración del frente y del sentido del giro (tecla <code>c</code>)</td>
+</tr>
+<tr>
+<td>El carro se trababa cerca del rival</td>
+<td>No avanzaba cuando había otro marcador cerca</td>
+<td>El área alrededor del rival era demasiado grande. Se redujeron los radios (<code>R_RIVAL</code> 110→70 px, <code>R_PASO_RIVAL</code> 130→85, <code>R_FRENTE</code> 70→45)</td>
+</tr>
+<tr>
+<td>Se dañó un cable del carro</td>
+<td>El carro dejó de responder o se movía de forma irregular</td>
+<td>Se resoldó el cable y se revisó la conexión antes de volver a probar</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<blockquote>
+<p><em>Diciembre 6 de 2026</em></p>
+</blockquote>
+<h2 id="readme">Readme</h2>
+<h3 id="instalacion-y-uso">Instalación y uso</h3>
+<ol>
+<li>Python 3.10+ y <code>pip install opencv-python numpy pyserial</code> (OpenCV 4.7 o superior).</li>
+<li>Arduino IDE con "esp32 by Espressif", placa <strong>ESP32 Dev Module</strong>; cargar <code>carro_futbol.ino</code>.</li>
+<li>Emparejar <code>CARRO_2</code> en Windows y anotar el puerto COM saliente (<code>COM7</code>).</li>
+<li>Generar los marcadores: <code>python generar_aruco.py</code> (ID 2 del carro, ID 0 de pruebas). Imprimir con borde blanco y ≥ 5 cm por lado.</li>
+<li>Probar el Bluetooth: <code>python prueba_bt.py COM7</code>.</li>
+<li>Elegir la cámara: <code>python probar_camaras.py</code> y poner el número (o la dirección de red) en <code>INDICE_CAMARA</code>.</li>
+<li>Jugar: <code>python proyecto_final.py</code>.</li>
+</ol>
+<h3 id="protocolo-de-comandos">Protocolo de comandos</h3>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>M,izq,der</code></td>
+<td>Velocidad de cada rueda, de −255 a 255. Se manda en cada ciclo</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>Alto total</td>
+</tr>
+<tr>
+<td>(sin comandos 500 ms)</td>
+<td>Failsafe: el ESP32 detiene los motores solo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="teclas-del-programa">Teclas del programa</h3>
+<table>
+<thead>
+<tr>
+<th>Tecla</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Modo partido automático (el de la competencia)</td>
+</tr>
+<tr>
+<td><code>1</code>, <code>2</code>, <code>3</code></td>
+<td>Pruebas por partes: ir al marcador 0, ir a la pelota, meter gol</td>
+</tr>
+<tr>
+<td><code>A</code></td>
+<td>Activar: el carro juega solo</td>
+</tr>
+<tr>
+<td><code>ESPACIO</code></td>
+<td>Paro de emergencia (R6)</td>
+</tr>
+<tr>
+<td>Clic izquierdo</td>
+<td>Enseñar el color de la pelota</td>
+</tr>
+<tr>
+<td>Clic derecho / clic central</td>
+<td>Marcar la portería que se ataca / la que se defiende</td>
+</tr>
+<tr>
+<td><code>v</code></td>
+<td>Intercambiar porterías (cambio de cancha)</td>
+</tr>
+<tr>
+<td><code>m</code></td>
+<td>Ver la máscara de la pelota</td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td>Calibrar el frente y el sentido del giro</td>
+</tr>
+<tr>
+<td><code>p</code></td>
+<td>Guardar la configuración</td>
+</tr>
+<tr>
+<td><code>q</code></td>
+<td>Salir (deja el carro detenido)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="como-funciona-la-vision-en-palabras-del-equipo">Cómo funciona la visión (en palabras del equipo)</h3>
+<ol>
+<li><strong>ArUco:</strong> la cámara busca los marcadores con OpenCV (diccionario 4×4). Del marcador se toma el <strong>centro</strong> (promedio de las 4 esquinas) y el <strong>frente</strong> (punto medio del borde superior). El ángulo del carro es la dirección del centro al frente.</li>
+<li><strong>Pelota:</strong> la imagen se pasa a HSV y se queda con los píxeles del verde oscuro (máscara). Se limpia con morfología y se elige la mancha con tamaño y forma redondos; su centro es la posición de la pelota.</li>
+<li><strong>Errores:</strong> distancia del carro al objetivo y diferencia entre el ángulo del carro y el ángulo hacia el objetivo (normalizada entre −180° y 180°).</li>
+<li><strong>Control:</strong> si el error de ángulo es grande, gira con pulsos cortos (se detiene y espera a que la cámara vea el resultado); cuando apunta bien, avanza corrigiendo el rumbo.</li>
+<li><strong>Punto de aproximación (N3):</strong> en vez de ir a la pelota, va a un punto detrás de ella en la línea pelota–portería; así la empuja hacia la portería y no a la propia.</li>
+<li><strong>Rival (N4):</strong> cualquier otro ArUco se trata como obstáculo: si está cerca de la ruta, el carro pasa por un lado.</li>
+</ol>
+<h3 id="parametros-r8">Parámetros (R8)</h3>
+<p>Valores de arranque del programa. Los resultados medidos van en la sección siguiente.</p>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Valor</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TOLERANCIA</code> / <code>TOLERANCIA_REENGANCHE</code></td>
+<td>8° / 14°</td>
+<td>Error de ángulo aceptado para empezar a avanzar / para volver a girar mientras avanza</td>
+</tr>
+<tr>
+<td><code>T_ESPERA</code></td>
+<td>0.30 s</td>
+<td>Tiempo quieto después de cada pulso de giro</td>
+</tr>
+<tr>
+<td><code>DUR_MIN</code> / <code>DUR_MAX</code></td>
+<td>0.06 s / 0.60 s</td>
+<td>Duración de un pulso de giro</td>
+</tr>
+<tr>
+<td><code>FUERZA_GIRO</code></td>
+<td>255</td>
+<td>Fuerza del giro en el sitio (se ajusta sola)</td>
+</tr>
+<tr>
+<td><code>KP_RUMBO</code> / <code>RUMBO_MAX</code></td>
+<td>120 / 60</td>
+<td>Corrección de rumbo al avanzar</td>
+</tr>
+<tr>
+<td><code>ORDEN_MIN_AVANCE</code> / <code>LIMITE_AVANCE</code></td>
+<td>80 / 150</td>
+<td>Velocidad mínima y máxima al avanzar</td>
+</tr>
+<tr>
+<td><code>KP_AVANCE</code></td>
+<td>0.9</td>
+<td>Velocidad proporcional a la distancia (px)</td>
+</tr>
+<tr>
+<td><code>UMBRAL_LLEGADA</code></td>
+<td>40 px</td>
+<td>Distancia a la que se considera que llegó</td>
+</tr>
+<tr>
+<td><code>D_APROX</code> / <code>R_EVITAR</code> / <code>R_RODEO</code></td>
+<td>150 / 90 / 130 px</td>
+<td>Punto detrás de la pelota y rodeo</td>
+</tr>
+<tr>
+<td><code>R_RIVAL</code> / <code>R_PASO_RIVAL</code> / <code>R_FRENTE</code></td>
+<td>70 / 85 / 45 px</td>
+<td>Esquivar al rival</td>
+</tr>
+<tr>
+<td><code>GRACIA_CARRO</code></td>
+<td>0.30 s</td>
+<td>Pérdida corta del marcador que se tolera</td>
+</tr>
+<tr>
+<td><code>SIGNO_GIRO</code> / <code>OFFSET_MARCADOR</code></td>
+<td>−1 / 0°</td>
+<td>Sentido de giro y frente del carro</td>
+</tr>
+<tr>
+<td>Firmware: <code>TIMEOUT_PC</code>, <code>PWM_MINIMO</code>, <code>PASO_ACEL_PC</code></td>
+<td>500 ms, 60, 30</td>
+<td>Failsafe, PWM mínimo y rampa</td>
+</tr>
+</tbody>
+</table>
+<p>Las distancias están en píxeles y dependen de la altura y la cámara. Si cambia la cámara, hay que reajustarlas.</p>
+<h3 id="mediciones-r8">Mediciones (R8)</h3>
+<table>
+<thead>
+<tr>
+<th>Medición</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FPS promedio de la cámara usada</td>
+<td>≈ 30 FPS</td>
+</tr>
+<tr>
+<td>Latencia del lazo completo (cámara → comando → movimiento)</td>
+<td>≈ 150 ms</td>
+</tr>
+<tr>
+<td>Fuerza de giro con la que funciona</td>
+<td>255 (la máxima)</td>
+</tr>
+<tr>
+<td>Giro medido del carro</td>
+<td>≈ 80 °/s</td>
+</tr>
+<tr>
+<td>Tiempo para llegar al marcador 0 (N1)</td>
+<td>≈ 9 s</td>
+</tr>
+<tr>
+<td>Tiempo para llegar a la pelota (N2)</td>
+<td>≈ 10 s</td>
+</tr>
+<tr>
+<td>Tiempo de gol en portería vacía (N3, meta ≤ 60 s)</td>
+<td>≈ 40 s</td>
+</tr>
+</tbody>
+</table>
+<h3 id="esquematico">Esquemático</h3>
+<p><img alt="Esquemático" src="../img_proyecto_2/esquematico.png" width="70%" /> <br>
+<em>Diagrama de conexiones del ESP32 con el driver TB6612</em> <br></p>
+<p>Conexiones del ESP32 al driver TB6612 (STBY 23; motor A: PWMA 13, AIN1 12, AIN2 14; motor B: PWMB 25, BIN1 27, BIN2 26), con alimentación de motores separada y GND común.</p>
+<h3 id="codigo-del-carro-firmware">Código del carro (firmware)</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"BluetoothSerial.h"</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"esp_system.h"</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="cp">#if !defined(CONFIG_BT_ENABLED) || !defined(CONFIG_BLUEDROID_ENABLED)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="cp">#error "Bluetooth no esta habilitado. Selecciona la placa ESP32 Dev Module."</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="cp">#endif</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="cp">#define NOMBRE_BT "CARRO_2"</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="cp">#define DEBUG 1</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">STBY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">23</span><span class="p">;</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PWMA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="n">AIN1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">AIN2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">14</span><span class="p">;</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PWMB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="n">BIN1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">27</span><span class="p">,</span><span class="w"> </span><span class="n">BIN2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">26</span><span class="p">;</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="cp">#define INTERCAMBIAR_LADOS 0</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="cp">#define INVERTIR_MOTOR_A 0</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="cp">#define INVERTIR_MOTOR_B 0</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PWM_MINIMO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span><span class="p">;</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PWM_FREQ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5000</span><span class="p">;</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PWM_BITS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">CANAL_A</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">CANAL_B</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">TIMEOUT_PC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">500</span><span class="p">;</span>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">PERIODO_CONTROL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PASO_ACEL_PC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="cp">#define TIENE_SERVO 0</span>
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="cp">#if TIENE_SERVO</span>
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;ESP32Servo.h&gt;</span>
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="n">Servo</span><span class="w"> </span><span class="n">servoTiro</span><span class="p">;</span>
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PIN_SERVO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">18</span><span class="p">;</span>
+</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ANGULO_REPOSO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">ANGULO_TIRO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">90</span><span class="p">;</span>
+</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">DURACION_TIRO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">250</span><span class="p">;</span>
+</span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">inicioTiro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-1-36"><a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="kt">bool</span><span class="w"> </span><span class="n">pateando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+</span><span id="__span-1-37"><a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a><span class="cp">#endif</span>
+</span><span id="__span-1-38"><a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a>
+</span><span id="__span-1-39"><a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a><span class="n">BluetoothSerial</span><span class="w"> </span><span class="n">SerialBT</span><span class="p">;</span>
+</span><span id="__span-1-40"><a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a>
+</span><span id="__span-1-41"><a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="kt">char</span><span class="w"> </span><span class="n">bufPC</span><span class="p">[</span><span class="mi">32</span><span class="p">];</span>
+</span><span id="__span-1-42"><a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a><span class="kt">int</span><span class="w"> </span><span class="n">nBufPC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-1-43"><a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a><span class="kt">int</span><span class="w"> </span><span class="n">objPCA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">objPCB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-1-44"><a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a><span class="kt">int</span><span class="w"> </span><span class="n">actualA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">actualB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-1-45"><a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">ultimoComandoPC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-1-46"><a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">ultimoControl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-1-47"><a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a><span class="kt">bool</span><span class="w"> </span><span class="n">estabaVivo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+</span><span id="__span-1-48"><a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a>
+</span><span id="__span-1-49"><a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a><span class="kt">void</span><span class="w"> </span><span class="nf">configurarPWM</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-50"><a id="__codelineno-1-50" name="__codelineno-1-50" href="#__codelineno-1-50"></a><span class="cp">#if defined(ESP_ARDUINO_VERSION_MAJOR) &amp;&amp; ESP_ARDUINO_VERSION_MAJOR &gt;= 3</span>
+</span><span id="__span-1-51"><a id="__codelineno-1-51" name="__codelineno-1-51" href="#__codelineno-1-51"></a><span class="w">  </span><span class="n">ledcAttach</span><span class="p">(</span><span class="n">PWMA</span><span class="p">,</span><span class="w"> </span><span class="n">PWM_FREQ</span><span class="p">,</span><span class="w"> </span><span class="n">PWM_BITS</span><span class="p">);</span>
+</span><span id="__span-1-52"><a id="__codelineno-1-52" name="__codelineno-1-52" href="#__codelineno-1-52"></a><span class="w">  </span><span class="n">ledcAttach</span><span class="p">(</span><span class="n">PWMB</span><span class="p">,</span><span class="w"> </span><span class="n">PWM_FREQ</span><span class="p">,</span><span class="w"> </span><span class="n">PWM_BITS</span><span class="p">);</span>
+</span><span id="__span-1-53"><a id="__codelineno-1-53" name="__codelineno-1-53" href="#__codelineno-1-53"></a><span class="cp">#else</span>
+</span><span id="__span-1-54"><a id="__codelineno-1-54" name="__codelineno-1-54" href="#__codelineno-1-54"></a><span class="w">  </span><span class="n">ledcSetup</span><span class="p">(</span><span class="n">CANAL_A</span><span class="p">,</span><span class="w"> </span><span class="n">PWM_FREQ</span><span class="p">,</span><span class="w"> </span><span class="n">PWM_BITS</span><span class="p">);</span>
+</span><span id="__span-1-55"><a id="__codelineno-1-55" name="__codelineno-1-55" href="#__codelineno-1-55"></a><span class="w">  </span><span class="n">ledcAttachPin</span><span class="p">(</span><span class="n">PWMA</span><span class="p">,</span><span class="w"> </span><span class="n">CANAL_A</span><span class="p">);</span>
+</span><span id="__span-1-56"><a id="__codelineno-1-56" name="__codelineno-1-56" href="#__codelineno-1-56"></a><span class="w">  </span><span class="n">ledcSetup</span><span class="p">(</span><span class="n">CANAL_B</span><span class="p">,</span><span class="w"> </span><span class="n">PWM_FREQ</span><span class="p">,</span><span class="w"> </span><span class="n">PWM_BITS</span><span class="p">);</span>
+</span><span id="__span-1-57"><a id="__codelineno-1-57" name="__codelineno-1-57" href="#__codelineno-1-57"></a><span class="w">  </span><span class="n">ledcAttachPin</span><span class="p">(</span><span class="n">PWMB</span><span class="p">,</span><span class="w"> </span><span class="n">CANAL_B</span><span class="p">);</span>
+</span><span id="__span-1-58"><a id="__codelineno-1-58" name="__codelineno-1-58" href="#__codelineno-1-58"></a><span class="cp">#endif</span>
+</span><span id="__span-1-59"><a id="__codelineno-1-59" name="__codelineno-1-59" href="#__codelineno-1-59"></a><span class="p">}</span>
+</span><span id="__span-1-60"><a id="__codelineno-1-60" name="__codelineno-1-60" href="#__codelineno-1-60"></a>
+</span><span id="__span-1-61"><a id="__codelineno-1-61" name="__codelineno-1-61" href="#__codelineno-1-61"></a><span class="kt">void</span><span class="w"> </span><span class="nf">escribirPWM</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">motor</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">duty</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-62"><a id="__codelineno-1-62" name="__codelineno-1-62" href="#__codelineno-1-62"></a><span class="cp">#if defined(ESP_ARDUINO_VERSION_MAJOR) &amp;&amp; ESP_ARDUINO_VERSION_MAJOR &gt;= 3</span>
+</span><span id="__span-1-63"><a id="__codelineno-1-63" name="__codelineno-1-63" href="#__codelineno-1-63"></a><span class="w">  </span><span class="n">ledcWrite</span><span class="p">(</span><span class="n">motor</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">PWMA</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">PWMB</span><span class="p">,</span><span class="w"> </span><span class="n">duty</span><span class="p">);</span>
+</span><span id="__span-1-64"><a id="__codelineno-1-64" name="__codelineno-1-64" href="#__codelineno-1-64"></a><span class="cp">#else</span>
+</span><span id="__span-1-65"><a id="__codelineno-1-65" name="__codelineno-1-65" href="#__codelineno-1-65"></a><span class="w">  </span><span class="n">ledcWrite</span><span class="p">(</span><span class="n">motor</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">CANAL_A</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">CANAL_B</span><span class="p">,</span><span class="w"> </span><span class="n">duty</span><span class="p">);</span>
+</span><span id="__span-1-66"><a id="__codelineno-1-66" name="__codelineno-1-66" href="#__codelineno-1-66"></a><span class="cp">#endif</span>
+</span><span id="__span-1-67"><a id="__codelineno-1-67" name="__codelineno-1-67" href="#__codelineno-1-67"></a><span class="p">}</span>
+</span><span id="__span-1-68"><a id="__codelineno-1-68" name="__codelineno-1-68" href="#__codelineno-1-68"></a>
+</span><span id="__span-1-69"><a id="__codelineno-1-69" name="__codelineno-1-69" href="#__codelineno-1-69"></a><span class="kt">void</span><span class="w"> </span><span class="nf">moverMotor</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">motor</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">in1</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">in2</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-70"><a id="__codelineno-1-70" name="__codelineno-1-70" href="#__codelineno-1-70"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">in1</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span><span class="w"> </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">in2</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-1-71"><a id="__codelineno-1-71" name="__codelineno-1-71" href="#__codelineno-1-71"></a><span class="w">  </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">in1</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span><span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">in2</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-72"><a id="__codelineno-1-72" name="__codelineno-1-72" href="#__codelineno-1-72"></a><span class="w">  </span><span class="k">else</span><span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">in1</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span><span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">in2</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-1-73"><a id="__codelineno-1-73" name="__codelineno-1-73" href="#__codelineno-1-73"></a><span class="w">  </span><span class="n">escribirPWM</span><span class="p">(</span><span class="n">motor</span><span class="p">,</span><span class="w"> </span><span class="n">abs</span><span class="p">(</span><span class="n">v</span><span class="p">));</span>
+</span><span id="__span-1-74"><a id="__codelineno-1-74" name="__codelineno-1-74" href="#__codelineno-1-74"></a><span class="p">}</span>
+</span><span id="__span-1-75"><a id="__codelineno-1-75" name="__codelineno-1-75" href="#__codelineno-1-75"></a>
+</span><span id="__span-1-76"><a id="__codelineno-1-76" name="__codelineno-1-76" href="#__codelineno-1-76"></a><span class="kt">void</span><span class="w"> </span><span class="nf">escribirMotores</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">izq</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">der</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-77"><a id="__codelineno-1-77" name="__codelineno-1-77" href="#__codelineno-1-77"></a><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">izq</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">der</span><span class="p">;</span>
+</span><span id="__span-1-78"><a id="__codelineno-1-78" name="__codelineno-1-78" href="#__codelineno-1-78"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">INTERCAMBIAR_LADOS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">der</span><span class="p">;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">izq</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-79"><a id="__codelineno-1-79" name="__codelineno-1-79" href="#__codelineno-1-79"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">INVERTIR_MOTOR_A</span><span class="p">)</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">a</span><span class="p">;</span>
+</span><span id="__span-1-80"><a id="__codelineno-1-80" name="__codelineno-1-80" href="#__codelineno-1-80"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">INVERTIR_MOTOR_B</span><span class="p">)</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">b</span><span class="p">;</span>
+</span><span id="__span-1-81"><a id="__codelineno-1-81" name="__codelineno-1-81" href="#__codelineno-1-81"></a><span class="w">  </span><span class="n">moverMotor</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">AIN1</span><span class="p">,</span><span class="w"> </span><span class="n">AIN2</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
+</span><span id="__span-1-82"><a id="__codelineno-1-82" name="__codelineno-1-82" href="#__codelineno-1-82"></a><span class="w">  </span><span class="n">moverMotor</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">BIN1</span><span class="p">,</span><span class="w"> </span><span class="n">BIN2</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+</span><span id="__span-1-83"><a id="__codelineno-1-83" name="__codelineno-1-83" href="#__codelineno-1-83"></a><span class="p">}</span>
+</span><span id="__span-1-84"><a id="__codelineno-1-84" name="__codelineno-1-84" href="#__codelineno-1-84"></a>
+</span><span id="__span-1-85"><a id="__codelineno-1-85" name="__codelineno-1-85" href="#__codelineno-1-85"></a><span class="kt">int</span><span class="w"> </span><span class="nf">rampa</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">actual</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">objetivo</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">paso</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-86"><a id="__codelineno-1-86" name="__codelineno-1-86" href="#__codelineno-1-86"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">actual</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">objetivo</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">min</span><span class="p">(</span><span class="n">actual</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">paso</span><span class="p">,</span><span class="w"> </span><span class="n">objetivo</span><span class="p">);</span>
+</span><span id="__span-1-87"><a id="__codelineno-1-87" name="__codelineno-1-87" href="#__codelineno-1-87"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">actual</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">objetivo</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">max</span><span class="p">(</span><span class="n">actual</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">paso</span><span class="p">,</span><span class="w"> </span><span class="n">objetivo</span><span class="p">);</span>
+</span><span id="__span-1-88"><a id="__codelineno-1-88" name="__codelineno-1-88" href="#__codelineno-1-88"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">actual</span><span class="p">;</span>
+</span><span id="__span-1-89"><a id="__codelineno-1-89" name="__codelineno-1-89" href="#__codelineno-1-89"></a><span class="p">}</span>
+</span><span id="__span-1-90"><a id="__codelineno-1-90" name="__codelineno-1-90" href="#__codelineno-1-90"></a>
+</span><span id="__span-1-91"><a id="__codelineno-1-91" name="__codelineno-1-91" href="#__codelineno-1-91"></a><span class="kt">int</span><span class="w"> </span><span class="nf">escalarPC</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-92"><a id="__codelineno-1-92" name="__codelineno-1-92" href="#__codelineno-1-92"></a><span class="w">  </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">constrain</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="mi">-255</span><span class="p">,</span><span class="w"> </span><span class="mi">255</span><span class="p">);</span>
+</span><span id="__span-1-93"><a id="__codelineno-1-93" name="__codelineno-1-93" href="#__codelineno-1-93"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">abs</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-1-94"><a id="__codelineno-1-94" name="__codelineno-1-94" href="#__codelineno-1-94"></a><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">pwm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PWM_MINIMO</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)((</span><span class="n">abs</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">255.0f</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">255</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">PWM_MINIMO</span><span class="p">));</span>
+</span><span id="__span-1-95"><a id="__codelineno-1-95" name="__codelineno-1-95" href="#__codelineno-1-95"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">pwm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">-</span><span class="n">pwm</span><span class="p">;</span>
+</span><span id="__span-1-96"><a id="__codelineno-1-96" name="__codelineno-1-96" href="#__codelineno-1-96"></a><span class="p">}</span>
+</span><span id="__span-1-97"><a id="__codelineno-1-97" name="__codelineno-1-97" href="#__codelineno-1-97"></a>
+</span><span id="__span-1-98"><a id="__codelineno-1-98" name="__codelineno-1-98" href="#__codelineno-1-98"></a><span class="kt">void</span><span class="w"> </span><span class="nf">iniciarTiro</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-99"><a id="__codelineno-1-99" name="__codelineno-1-99" href="#__codelineno-1-99"></a><span class="cp">#if TIENE_SERVO</span>
+</span><span id="__span-1-100"><a id="__codelineno-1-100" name="__codelineno-1-100" href="#__codelineno-1-100"></a><span class="w">  </span><span class="n">servoTiro</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="n">ANGULO_TIRO</span><span class="p">);</span>
+</span><span id="__span-1-101"><a id="__codelineno-1-101" name="__codelineno-1-101" href="#__codelineno-1-101"></a><span class="w">  </span><span class="n">inicioTiro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">millis</span><span class="p">();</span>
+</span><span id="__span-1-102"><a id="__codelineno-1-102" name="__codelineno-1-102" href="#__codelineno-1-102"></a><span class="w">  </span><span class="n">pateando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+</span><span id="__span-1-103"><a id="__codelineno-1-103" name="__codelineno-1-103" href="#__codelineno-1-103"></a><span class="cp">#endif</span>
+</span><span id="__span-1-104"><a id="__codelineno-1-104" name="__codelineno-1-104" href="#__codelineno-1-104"></a><span class="p">}</span>
+</span><span id="__span-1-105"><a id="__codelineno-1-105" name="__codelineno-1-105" href="#__codelineno-1-105"></a>
+</span><span id="__span-1-106"><a id="__codelineno-1-106" name="__codelineno-1-106" href="#__codelineno-1-106"></a><span class="kt">void</span><span class="w"> </span><span class="nf">actualizarTiro</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">ahora</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-107"><a id="__codelineno-1-107" name="__codelineno-1-107" href="#__codelineno-1-107"></a><span class="cp">#if TIENE_SERVO</span>
+</span><span id="__span-1-108"><a id="__codelineno-1-108" name="__codelineno-1-108" href="#__codelineno-1-108"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pateando</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">ahora</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">inicioTiro</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">DURACION_TIRO</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-109"><a id="__codelineno-1-109" name="__codelineno-1-109" href="#__codelineno-1-109"></a><span class="w">    </span><span class="n">servoTiro</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="n">ANGULO_REPOSO</span><span class="p">);</span>
+</span><span id="__span-1-110"><a id="__codelineno-1-110" name="__codelineno-1-110" href="#__codelineno-1-110"></a><span class="w">    </span><span class="n">pateando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+</span><span id="__span-1-111"><a id="__codelineno-1-111" name="__codelineno-1-111" href="#__codelineno-1-111"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-1-112"><a id="__codelineno-1-112" name="__codelineno-1-112" href="#__codelineno-1-112"></a><span class="cp">#endif</span>
+</span><span id="__span-1-113"><a id="__codelineno-1-113" name="__codelineno-1-113" href="#__codelineno-1-113"></a><span class="p">}</span>
+</span><span id="__span-1-114"><a id="__codelineno-1-114" name="__codelineno-1-114" href="#__codelineno-1-114"></a>
+</span><span id="__span-1-115"><a id="__codelineno-1-115" name="__codelineno-1-115" href="#__codelineno-1-115"></a><span class="kt">void</span><span class="w"> </span><span class="nf">procesarLineaPC</span><span class="p">(</span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-116"><a id="__codelineno-1-116" name="__codelineno-1-116" href="#__codelineno-1-116"></a><span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+</span><span id="__span-1-117"><a id="__codelineno-1-117" name="__codelineno-1-117" href="#__codelineno-1-117"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">l</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'M'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">sscanf</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="s">"M,%d,%d"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-118"><a id="__codelineno-1-118" name="__codelineno-1-118" href="#__codelineno-1-118"></a><span class="w">    </span><span class="n">objPCA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">escalarPC</span><span class="p">(</span><span class="n">a</span><span class="p">);</span>
+</span><span id="__span-1-119"><a id="__codelineno-1-119" name="__codelineno-1-119" href="#__codelineno-1-119"></a><span class="w">    </span><span class="n">objPCB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">escalarPC</span><span class="p">(</span><span class="n">b</span><span class="p">);</span>
+</span><span id="__span-1-120"><a id="__codelineno-1-120" name="__codelineno-1-120" href="#__codelineno-1-120"></a><span class="w">    </span><span class="n">ultimoComandoPC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">millis</span><span class="p">();</span>
+</span><span id="__span-1-121"><a id="__codelineno-1-121" name="__codelineno-1-121" href="#__codelineno-1-121"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">l</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'S'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-122"><a id="__codelineno-1-122" name="__codelineno-1-122" href="#__codelineno-1-122"></a><span class="w">    </span><span class="n">objPCA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-1-123"><a id="__codelineno-1-123" name="__codelineno-1-123" href="#__codelineno-1-123"></a><span class="w">    </span><span class="n">objPCB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-1-124"><a id="__codelineno-1-124" name="__codelineno-1-124" href="#__codelineno-1-124"></a><span class="w">    </span><span class="n">ultimoComandoPC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">millis</span><span class="p">();</span>
+</span><span id="__span-1-125"><a id="__codelineno-1-125" name="__codelineno-1-125" href="#__codelineno-1-125"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">l</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'K'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-126"><a id="__codelineno-1-126" name="__codelineno-1-126" href="#__codelineno-1-126"></a><span class="w">    </span><span class="n">iniciarTiro</span><span class="p">();</span>
+</span><span id="__span-1-127"><a id="__codelineno-1-127" name="__codelineno-1-127" href="#__codelineno-1-127"></a><span class="w">    </span><span class="n">ultimoComandoPC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">millis</span><span class="p">();</span>
+</span><span id="__span-1-128"><a id="__codelineno-1-128" name="__codelineno-1-128" href="#__codelineno-1-128"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-1-129"><a id="__codelineno-1-129" name="__codelineno-1-129" href="#__codelineno-1-129"></a><span class="p">}</span>
+</span><span id="__span-1-130"><a id="__codelineno-1-130" name="__codelineno-1-130" href="#__codelineno-1-130"></a>
+</span><span id="__span-1-131"><a id="__codelineno-1-131" name="__codelineno-1-131" href="#__codelineno-1-131"></a><span class="kt">void</span><span class="w"> </span><span class="nf">leerPC</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-132"><a id="__codelineno-1-132" name="__codelineno-1-132" href="#__codelineno-1-132"></a><span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">SerialBT</span><span class="p">.</span><span class="n">available</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-133"><a id="__codelineno-1-133" name="__codelineno-1-133" href="#__codelineno-1-133"></a><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SerialBT</span><span class="p">.</span><span class="n">read</span><span class="p">();</span>
+</span><span id="__span-1-134"><a id="__codelineno-1-134" name="__codelineno-1-134" href="#__codelineno-1-134"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-135"><a id="__codelineno-1-135" name="__codelineno-1-135" href="#__codelineno-1-135"></a><span class="w">      </span><span class="n">bufPC</span><span class="p">[</span><span class="n">nBufPC</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-1-136"><a id="__codelineno-1-136" name="__codelineno-1-136" href="#__codelineno-1-136"></a><span class="w">      </span><span class="n">procesarLineaPC</span><span class="p">(</span><span class="n">bufPC</span><span class="p">);</span>
+</span><span id="__span-1-137"><a id="__codelineno-1-137" name="__codelineno-1-137" href="#__codelineno-1-137"></a><span class="w">      </span><span class="n">nBufPC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-1-138"><a id="__codelineno-1-138" name="__codelineno-1-138" href="#__codelineno-1-138"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="sc">'\r'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">nBufPC</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">31</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-139"><a id="__codelineno-1-139" name="__codelineno-1-139" href="#__codelineno-1-139"></a><span class="w">      </span><span class="n">bufPC</span><span class="p">[</span><span class="n">nBufPC</span><span class="o">++</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+</span><span id="__span-1-140"><a id="__codelineno-1-140" name="__codelineno-1-140" href="#__codelineno-1-140"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-1-141"><a id="__codelineno-1-141" name="__codelineno-1-141" href="#__codelineno-1-141"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-1-142"><a id="__codelineno-1-142" name="__codelineno-1-142" href="#__codelineno-1-142"></a><span class="p">}</span>
+</span><span id="__span-1-143"><a id="__codelineno-1-143" name="__codelineno-1-143" href="#__codelineno-1-143"></a>
+</span><span id="__span-1-144"><a id="__codelineno-1-144" name="__codelineno-1-144" href="#__codelineno-1-144"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">motivoReinicio</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-145"><a id="__codelineno-1-145" name="__codelineno-1-145" href="#__codelineno-1-145"></a><span class="w">  </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">esp_reset_reason</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-146"><a id="__codelineno-1-146" name="__codelineno-1-146" href="#__codelineno-1-146"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">ESP_RST_POWERON</span><span class="p">:</span><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="s">"encendido normal"</span><span class="p">;</span>
+</span><span id="__span-1-147"><a id="__codelineno-1-147" name="__codelineno-1-147" href="#__codelineno-1-147"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">ESP_RST_EXT</span><span class="p">:</span><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="s">"boton EN"</span><span class="p">;</span>
+</span><span id="__span-1-148"><a id="__codelineno-1-148" name="__codelineno-1-148" href="#__codelineno-1-148"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">ESP_RST_SW</span><span class="p">:</span><span class="w">       </span><span class="k">return</span><span class="w"> </span><span class="s">"reinicio por software"</span><span class="p">;</span>
+</span><span id="__span-1-149"><a id="__codelineno-1-149" name="__codelineno-1-149" href="#__codelineno-1-149"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">ESP_RST_PANIC</span><span class="p">:</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">"ERROR del programa (panic)"</span><span class="p">;</span>
+</span><span id="__span-1-150"><a id="__codelineno-1-150" name="__codelineno-1-150" href="#__codelineno-1-150"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">ESP_RST_BROWNOUT</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"BAJO VOLTAJE (brownout): revisa pilas y conexiones de alimentacion"</span><span class="p">;</span>
+</span><span id="__span-1-151"><a id="__codelineno-1-151" name="__codelineno-1-151" href="#__codelineno-1-151"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">ESP_RST_INT_WDT</span><span class="p">:</span>
+</span><span id="__span-1-152"><a id="__codelineno-1-152" name="__codelineno-1-152" href="#__codelineno-1-152"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">ESP_RST_TASK_WDT</span><span class="p">:</span>
+</span><span id="__span-1-153"><a id="__codelineno-1-153" name="__codelineno-1-153" href="#__codelineno-1-153"></a><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">ESP_RST_WDT</span><span class="p">:</span><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="s">"watchdog (programa trabado)"</span><span class="p">;</span>
+</span><span id="__span-1-154"><a id="__codelineno-1-154" name="__codelineno-1-154" href="#__codelineno-1-154"></a><span class="w">    </span><span class="k">default</span><span class="o">:</span><span class="w">               </span><span class="k">return</span><span class="w"> </span><span class="s">"otro"</span><span class="p">;</span>
+</span><span id="__span-1-155"><a id="__codelineno-1-155" name="__codelineno-1-155" href="#__codelineno-1-155"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-1-156"><a id="__codelineno-1-156" name="__codelineno-1-156" href="#__codelineno-1-156"></a><span class="p">}</span>
+</span><span id="__span-1-157"><a id="__codelineno-1-157" name="__codelineno-1-157" href="#__codelineno-1-157"></a><span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-158"><a id="__codelineno-1-158" name="__codelineno-1-158" href="#__codelineno-1-158"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+</span><span id="__span-1-159"><a id="__codelineno-1-159" name="__codelineno-1-159" href="#__codelineno-1-159"></a>
+</span><span id="__span-1-160"><a id="__codelineno-1-160" name="__codelineno-1-160" href="#__codelineno-1-160"></a><span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">STBY</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+</span><span id="__span-1-161"><a id="__codelineno-1-161" name="__codelineno-1-161" href="#__codelineno-1-161"></a><span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">AIN1</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span><span class="w"> </span><span class="n">pinMode</span><span class="p">(</span><span class="n">AIN2</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+</span><span id="__span-1-162"><a id="__codelineno-1-162" name="__codelineno-1-162" href="#__codelineno-1-162"></a><span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">BIN1</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span><span class="w"> </span><span class="n">pinMode</span><span class="p">(</span><span class="n">BIN2</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+</span><span id="__span-1-163"><a id="__codelineno-1-163" name="__codelineno-1-163" href="#__codelineno-1-163"></a><span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">STBY</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span>
+</span><span id="__span-1-164"><a id="__codelineno-1-164" name="__codelineno-1-164" href="#__codelineno-1-164"></a><span class="w">  </span><span class="n">configurarPWM</span><span class="p">();</span>
+</span><span id="__span-1-165"><a id="__codelineno-1-165" name="__codelineno-1-165" href="#__codelineno-1-165"></a><span class="w">  </span><span class="n">escribirMotores</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-1-166"><a id="__codelineno-1-166" name="__codelineno-1-166" href="#__codelineno-1-166"></a>
+</span><span id="__span-1-167"><a id="__codelineno-1-167" name="__codelineno-1-167" href="#__codelineno-1-167"></a><span class="cp">#if TIENE_SERVO</span>
+</span><span id="__span-1-168"><a id="__codelineno-1-168" name="__codelineno-1-168" href="#__codelineno-1-168"></a><span class="w">  </span><span class="n">servoTiro</span><span class="p">.</span><span class="n">attach</span><span class="p">(</span><span class="n">PIN_SERVO</span><span class="p">);</span>
+</span><span id="__span-1-169"><a id="__codelineno-1-169" name="__codelineno-1-169" href="#__codelineno-1-169"></a><span class="w">  </span><span class="n">servoTiro</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="n">ANGULO_REPOSO</span><span class="p">);</span>
+</span><span id="__span-1-170"><a id="__codelineno-1-170" name="__codelineno-1-170" href="#__codelineno-1-170"></a><span class="cp">#endif</span>
+</span><span id="__span-1-171"><a id="__codelineno-1-171" name="__codelineno-1-171" href="#__codelineno-1-171"></a>
+</span><span id="__span-1-172"><a id="__codelineno-1-172" name="__codelineno-1-172" href="#__codelineno-1-172"></a><span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">okBT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SerialBT</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">NOMBRE_BT</span><span class="p">);</span>
+</span><span id="__span-1-173"><a id="__codelineno-1-173" name="__codelineno-1-173" href="#__codelineno-1-173"></a><span class="cp">#if DEBUG</span>
+</span><span id="__span-1-174"><a id="__codelineno-1-174" name="__codelineno-1-174" href="#__codelineno-1-174"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">();</span>
+</span><span id="__span-1-175"><a id="__codelineno-1-175" name="__codelineno-1-175" href="#__codelineno-1-175"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"Motivo del ultimo reinicio: "</span><span class="p">);</span>
+</span><span id="__span-1-176"><a id="__codelineno-1-176" name="__codelineno-1-176" href="#__codelineno-1-176"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">motivoReinicio</span><span class="p">());</span>
+</span><span id="__span-1-177"><a id="__codelineno-1-177" name="__codelineno-1-177" href="#__codelineno-1-177"></a><span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">okBT</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"Bluetooth listo. Empareja el dispositivo: "</span><span class="w"> </span><span class="n">NOMBRE_BT</span>
+</span><span id="__span-1-178"><a id="__codelineno-1-178" name="__codelineno-1-178" href="#__codelineno-1-178"></a><span class="w">                      </span><span class="o">:</span><span class="w"> </span><span class="s">"ERROR: el Bluetooth no pudo iniciar"</span><span class="p">);</span>
+</span><span id="__span-1-179"><a id="__codelineno-1-179" name="__codelineno-1-179" href="#__codelineno-1-179"></a><span class="cp">#endif</span>
+</span><span id="__span-1-180"><a id="__codelineno-1-180" name="__codelineno-1-180" href="#__codelineno-1-180"></a><span class="p">}</span>
+</span><span id="__span-1-181"><a id="__codelineno-1-181" name="__codelineno-1-181" href="#__codelineno-1-181"></a>
+</span><span id="__span-1-182"><a id="__codelineno-1-182" name="__codelineno-1-182" href="#__codelineno-1-182"></a><span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-183"><a id="__codelineno-1-183" name="__codelineno-1-183" href="#__codelineno-1-183"></a><span class="w">  </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">ahora</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">millis</span><span class="p">();</span>
+</span><span id="__span-1-184"><a id="__codelineno-1-184" name="__codelineno-1-184" href="#__codelineno-1-184"></a><span class="w">  </span><span class="n">actualizarTiro</span><span class="p">(</span><span class="n">ahora</span><span class="p">);</span>
+</span><span id="__span-1-185"><a id="__codelineno-1-185" name="__codelineno-1-185" href="#__codelineno-1-185"></a><span class="w">  </span><span class="n">leerPC</span><span class="p">();</span>
+</span><span id="__span-1-186"><a id="__codelineno-1-186" name="__codelineno-1-186" href="#__codelineno-1-186"></a>
+</span><span id="__span-1-187"><a id="__codelineno-1-187" name="__codelineno-1-187" href="#__codelineno-1-187"></a><span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">vivo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SerialBT</span><span class="p">.</span><span class="n">hasClient</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">ahora</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ultimoComandoPC</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">TIMEOUT_PC</span><span class="p">);</span>
+</span><span id="__span-1-188"><a id="__codelineno-1-188" name="__codelineno-1-188" href="#__codelineno-1-188"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">vivo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-189"><a id="__codelineno-1-189" name="__codelineno-1-189" href="#__codelineno-1-189"></a><span class="w">    </span><span class="n">objPCA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-1-190"><a id="__codelineno-1-190" name="__codelineno-1-190" href="#__codelineno-1-190"></a><span class="w">    </span><span class="n">objPCB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-1-191"><a id="__codelineno-1-191" name="__codelineno-1-191" href="#__codelineno-1-191"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-1-192"><a id="__codelineno-1-192" name="__codelineno-1-192" href="#__codelineno-1-192"></a><span class="cp">#if DEBUG</span>
+</span><span id="__span-1-193"><a id="__codelineno-1-193" name="__codelineno-1-193" href="#__codelineno-1-193"></a><span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">ultimoLatido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-1-194"><a id="__codelineno-1-194" name="__codelineno-1-194" href="#__codelineno-1-194"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ahora</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ultimoLatido</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2000</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-195"><a id="__codelineno-1-195" name="__codelineno-1-195" href="#__codelineno-1-195"></a><span class="w">    </span><span class="n">ultimoLatido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ahora</span><span class="p">;</span>
+</span><span id="__span-1-196"><a id="__codelineno-1-196" name="__codelineno-1-196" href="#__codelineno-1-196"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"[latido] "</span><span class="p">);</span>
+</span><span id="__span-1-197"><a id="__codelineno-1-197" name="__codelineno-1-197" href="#__codelineno-1-197"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">NOMBRE_BT</span><span class="p">);</span>
+</span><span id="__span-1-198"><a id="__codelineno-1-198" name="__codelineno-1-198" href="#__codelineno-1-198"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">" | laptop conectada: "</span><span class="p">);</span>
+</span><span id="__span-1-199"><a id="__codelineno-1-199" name="__codelineno-1-199" href="#__codelineno-1-199"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">SerialBT</span><span class="p">.</span><span class="n">hasClient</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"SI"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"NO"</span><span class="p">);</span>
+</span><span id="__span-1-200"><a id="__codelineno-1-200" name="__codelineno-1-200" href="#__codelineno-1-200"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">" | recibiendo comandos: "</span><span class="p">);</span>
+</span><span id="__span-1-201"><a id="__codelineno-1-201" name="__codelineno-1-201" href="#__codelineno-1-201"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">vivo</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"SI"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"NO"</span><span class="p">);</span>
+</span><span id="__span-1-202"><a id="__codelineno-1-202" name="__codelineno-1-202" href="#__codelineno-1-202"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-1-203"><a id="__codelineno-1-203" name="__codelineno-1-203" href="#__codelineno-1-203"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">vivo</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">estabaVivo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-204"><a id="__codelineno-1-204" name="__codelineno-1-204" href="#__codelineno-1-204"></a><span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">vivo</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"Recibiendo comandos de la laptop."</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"FAILSAFE: sin comandos, carro detenido."</span><span class="p">);</span>
+</span><span id="__span-1-205"><a id="__codelineno-1-205" name="__codelineno-1-205" href="#__codelineno-1-205"></a><span class="w">    </span><span class="n">estabaVivo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vivo</span><span class="p">;</span>
+</span><span id="__span-1-206"><a id="__codelineno-1-206" name="__codelineno-1-206" href="#__codelineno-1-206"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-1-207"><a id="__codelineno-1-207" name="__codelineno-1-207" href="#__codelineno-1-207"></a><span class="cp">#endif</span>
+</span><span id="__span-1-208"><a id="__codelineno-1-208" name="__codelineno-1-208" href="#__codelineno-1-208"></a>
+</span><span id="__span-1-209"><a id="__codelineno-1-209" name="__codelineno-1-209" href="#__codelineno-1-209"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ahora</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ultimoControl</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">PERIODO_CONTROL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-210"><a id="__codelineno-1-210" name="__codelineno-1-210" href="#__codelineno-1-210"></a><span class="w">    </span><span class="n">ultimoControl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ahora</span><span class="p">;</span>
+</span><span id="__span-1-211"><a id="__codelineno-1-211" name="__codelineno-1-211" href="#__codelineno-1-211"></a><span class="w">    </span><span class="n">actualA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rampa</span><span class="p">(</span><span class="n">actualA</span><span class="p">,</span><span class="w"> </span><span class="n">objPCA</span><span class="p">,</span><span class="w"> </span><span class="n">PASO_ACEL_PC</span><span class="p">);</span>
+</span><span id="__span-1-212"><a id="__codelineno-1-212" name="__codelineno-1-212" href="#__codelineno-1-212"></a><span class="w">    </span><span class="n">actualB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rampa</span><span class="p">(</span><span class="n">actualB</span><span class="p">,</span><span class="w"> </span><span class="n">objPCB</span><span class="p">,</span><span class="w"> </span><span class="n">PASO_ACEL_PC</span><span class="p">);</span>
+</span><span id="__span-1-213"><a id="__codelineno-1-213" name="__codelineno-1-213" href="#__codelineno-1-213"></a><span class="w">    </span><span class="n">escribirMotores</span><span class="p">(</span><span class="n">actualA</span><span class="p">,</span><span class="w"> </span><span class="n">actualB</span><span class="p">);</span>
+</span><span id="__span-1-214"><a id="__codelineno-1-214" name="__codelineno-1-214" href="#__codelineno-1-214"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-1-215"><a id="__codelineno-1-215" name="__codelineno-1-215" href="#__codelineno-1-215"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="codigo-del-control-extracto-de-proyecto_finalpy">Código del control (extracto de <code>proyecto_final.py</code>)</h3>
+<p>Control por pulsos: gira un poco, se detiene, espera a que la cámara vea el resultado y decide. El programa completo está en el repositorio.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">ControlPulsos</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">fuerza</span> <span class="o">=</span> <span class="n">FUERZA_GIRO</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">piso</span> <span class="o">=</span> <span class="n">FUERZA_MIN_GIRO</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">giro</span> <span class="o">=</span> <span class="n">GIRO_INICIAL</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">trim</span> <span class="o">=</span> <span class="n">TRIM_MOTOR</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">auto</span> <span class="o">=</span> <span class="n">AUTO_AJUSTE</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">reiniciar</span><span class="p">()</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">reiniciar</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">fase</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">hasta</span> <span class="o">=</span> <span class="s1">'ESPERA'</span><span class="p">,</span> <span class="mf">0.0</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">izq</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">der</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">avanzando</span> <span class="o">=</span> <span class="kc">False</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">ultimo</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">mal</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_aprender</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">e_ang</span><span class="p">):</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ultimo</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>            <span class="k">return</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>        <span class="n">e_antes</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="n">fuerza</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ultimo</span>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">ultimo</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>        <span class="n">giro</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">norm_ang</span><span class="p">(</span><span class="n">e_antes</span> <span class="o">-</span> <span class="n">e_ang</span><span class="p">)))</span>
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>        <span class="k">if</span> <span class="n">giro</span> <span class="o">&lt;</span> <span class="n">GIRO_MINIMO</span><span class="p">:</span>
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fuerza</span> <span class="o">&lt;</span> <span class="mi">255</span><span class="p">:</span>
+</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>                <span class="bp">self</span><span class="o">.</span><span class="n">fuerza</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">fuerza</span> <span class="o">+</span> <span class="n">PASO_FUERZA</span><span class="p">)</span>
+</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>                <span class="bp">self</span><span class="o">.</span><span class="n">piso</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fuerza</span>
+</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[AUTO] el carro no giro con fuerza </span><span class="si">{</span><span class="n">fuerza</span><span class="si">}</span><span class="s2">: la subo a </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">fuerza</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>        <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">giro</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">giro</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">giro</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">dur</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">))</span>
+</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>            <span class="k">global</span> <span class="n">SIGNO_GIRO</span>
+</span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>            <span class="k">if</span> <span class="n">AUTO_INVERTIR_GIRO</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">e_ang</span><span class="p">)</span> <span class="o">&gt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">e_antes</span><span class="p">)</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">8</span><span class="p">):</span>
+</span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>                <span class="bp">self</span><span class="o">.</span><span class="n">mal</span> <span class="o">+=</span> <span class="mi">1</span>
+</span><span id="__span-2-34"><a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mal</span> <span class="o">&gt;=</span> <span class="mi">3</span><span class="p">:</span>
+</span><span id="__span-2-35"><a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>                    <span class="n">SIGNO_GIRO</span> <span class="o">=</span> <span class="o">-</span><span class="n">SIGNO_GIRO</span>
+</span><span id="__span-2-36"><a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>                    <span class="bp">self</span><span class="o">.</span><span class="n">mal</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-2-37"><a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[AUTO] 3 giros seguidos hacia el lado CONTRARIO: invierto el sentido (SIGNO_GIRO = </span><span class="si">{</span><span class="n">SIGNO_GIRO</span><span class="si">}</span><span class="s2">)."</span><span class="p">)</span>
+</span><span id="__span-2-38"><a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>            <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-2-39"><a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>                <span class="bp">self</span><span class="o">.</span><span class="n">mal</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-2-40"><a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>
+</span><span id="__span-2-41"><a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">buscar</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ahora</span><span class="p">):</span>
+</span><span id="__span-2-42"><a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fase</span> <span class="o">==</span> <span class="s1">'PULSO'</span><span class="p">:</span>
+</span><span id="__span-2-43"><a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a>            <span class="k">if</span> <span class="n">ahora</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">hasta</span><span class="p">:</span>
+</span><span id="__span-2-44"><a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a>                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">izq</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">der</span><span class="p">,</span> <span class="s1">'BUSCAR'</span>
+</span><span id="__span-2-45"><a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">fase</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">hasta</span> <span class="o">=</span> <span class="s1">'ESPERA'</span><span class="p">,</span> <span class="n">ahora</span> <span class="o">+</span> <span class="n">T_ESPERA</span>
+</span><span id="__span-2-46"><a id="__codelineno-2-46" name="__codelineno-2-46" href="#__codelineno-2-46"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">izq</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">der</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-2-47"><a id="__codelineno-2-47" name="__codelineno-2-47" href="#__codelineno-2-47"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fase</span> <span class="o">==</span> <span class="s1">'ESPERA'</span> <span class="ow">and</span> <span class="n">ahora</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">hasta</span><span class="p">:</span>
+</span><span id="__span-2-48"><a id="__codelineno-2-48" name="__codelineno-2-48" href="#__codelineno-2-48"></a>            <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'BUSCAR'</span>
+</span><span id="__span-2-49"><a id="__codelineno-2-49" name="__codelineno-2-49" href="#__codelineno-2-49"></a>        <span class="n">dur</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">DUR_MIN</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">DUR_MAX</span><span class="p">,</span> <span class="mf">20.0</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">giro</span><span class="p">))</span>
+</span><span id="__span-2-50"><a id="__codelineno-2-50" name="__codelineno-2-50" href="#__codelineno-2-50"></a>        <span class="n">w</span> <span class="o">=</span> <span class="n">SIGNO_GIRO</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">fuerza</span>
+</span><span id="__span-2-51"><a id="__codelineno-2-51" name="__codelineno-2-51" href="#__codelineno-2-51"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">izq</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">der</span> <span class="o">=</span> <span class="o">-</span><span class="n">w</span><span class="p">,</span> <span class="n">w</span>
+</span><span id="__span-2-52"><a id="__codelineno-2-52" name="__codelineno-2-52" href="#__codelineno-2-52"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">avanzando</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ultimo</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">None</span>
+</span><span id="__span-2-53"><a id="__codelineno-2-53" name="__codelineno-2-53" href="#__codelineno-2-53"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">fase</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">hasta</span> <span class="o">=</span> <span class="s1">'PULSO'</span><span class="p">,</span> <span class="n">ahora</span> <span class="o">+</span> <span class="n">dur</span>
+</span><span id="__span-2-54"><a id="__codelineno-2-54" name="__codelineno-2-54" href="#__codelineno-2-54"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">izq</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">der</span><span class="p">,</span> <span class="s1">'BUSCAR'</span>
+</span><span id="__span-2-55"><a id="__codelineno-2-55" name="__codelineno-2-55" href="#__codelineno-2-55"></a>
+</span><span id="__span-2-56"><a id="__codelineno-2-56" name="__codelineno-2-56" href="#__codelineno-2-56"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">paso</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pose_carro</span><span class="p">,</span> <span class="n">p_obj</span><span class="p">,</span> <span class="n">ahora</span><span class="p">):</span>
+</span><span id="__span-2-57"><a id="__codelineno-2-57" name="__codelineno-2-57" href="#__codelineno-2-57"></a>        <span class="n">e_dist</span><span class="p">,</span> <span class="n">e_ang</span> <span class="o">=</span> <span class="n">calcular_errores</span><span class="p">(</span><span class="n">pose_carro</span><span class="p">,</span> <span class="n">p_obj</span><span class="p">)</span>
+</span><span id="__span-2-58"><a id="__codelineno-2-58" name="__codelineno-2-58" href="#__codelineno-2-58"></a>        <span class="k">if</span> <span class="n">e_dist</span> <span class="o">&lt;</span> <span class="n">UMBRAL_LLEGADA</span><span class="p">:</span>
+</span><span id="__span-2-59"><a id="__codelineno-2-59" name="__codelineno-2-59" href="#__codelineno-2-59"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">reiniciar</span><span class="p">()</span>
+</span><span id="__span-2-60"><a id="__codelineno-2-60" name="__codelineno-2-60" href="#__codelineno-2-60"></a>            <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">e_dist</span><span class="p">,</span> <span class="n">e_ang</span><span class="p">,</span> <span class="s1">'LLEGO'</span>
+</span><span id="__span-2-61"><a id="__codelineno-2-61" name="__codelineno-2-61" href="#__codelineno-2-61"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fase</span> <span class="o">==</span> <span class="s1">'PULSO'</span><span class="p">:</span>
+</span><span id="__span-2-62"><a id="__codelineno-2-62" name="__codelineno-2-62" href="#__codelineno-2-62"></a>            <span class="k">if</span> <span class="n">ahora</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">hasta</span><span class="p">:</span>
+</span><span id="__span-2-63"><a id="__codelineno-2-63" name="__codelineno-2-63" href="#__codelineno-2-63"></a>                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">izq</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">der</span><span class="p">,</span> <span class="n">e_dist</span><span class="p">,</span> <span class="n">e_ang</span><span class="p">,</span> <span class="s1">'PULSO'</span>
+</span><span id="__span-2-64"><a id="__codelineno-2-64" name="__codelineno-2-64" href="#__codelineno-2-64"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">fase</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">hasta</span> <span class="o">=</span> <span class="s1">'ESPERA'</span><span class="p">,</span> <span class="n">ahora</span> <span class="o">+</span> <span class="n">T_ESPERA</span>
+</span><span id="__span-2-65"><a id="__codelineno-2-65" name="__codelineno-2-65" href="#__codelineno-2-65"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">izq</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">der</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-2-66"><a id="__codelineno-2-66" name="__codelineno-2-66" href="#__codelineno-2-66"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fase</span> <span class="o">==</span> <span class="s1">'ESPERA'</span><span class="p">:</span>
+</span><span id="__span-2-67"><a id="__codelineno-2-67" name="__codelineno-2-67" href="#__codelineno-2-67"></a>            <span class="k">if</span> <span class="n">ahora</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">hasta</span><span class="p">:</span>
+</span><span id="__span-2-68"><a id="__codelineno-2-68" name="__codelineno-2-68" href="#__codelineno-2-68"></a>                <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">e_dist</span><span class="p">,</span> <span class="n">e_ang</span><span class="p">,</span> <span class="s1">'ESPERA'</span>
+</span><span id="__span-2-69"><a id="__codelineno-2-69" name="__codelineno-2-69" href="#__codelineno-2-69"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">fase</span> <span class="o">=</span> <span class="s1">'DECIDIR'</span>
+</span><span id="__span-2-70"><a id="__codelineno-2-70" name="__codelineno-2-70" href="#__codelineno-2-70"></a>            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">auto</span><span class="p">:</span>
+</span><span id="__span-2-71"><a id="__codelineno-2-71" name="__codelineno-2-71" href="#__codelineno-2-71"></a>                <span class="bp">self</span><span class="o">.</span><span class="n">_aprender</span><span class="p">(</span><span class="n">e_ang</span><span class="p">)</span>
+</span><span id="__span-2-72"><a id="__codelineno-2-72" name="__codelineno-2-72" href="#__codelineno-2-72"></a>            <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-2-73"><a id="__codelineno-2-73" name="__codelineno-2-73" href="#__codelineno-2-73"></a>                <span class="bp">self</span><span class="o">.</span><span class="n">ultimo</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span id="__span-2-74"><a id="__codelineno-2-74" name="__codelineno-2-74" href="#__codelineno-2-74"></a>        <span class="n">a</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">e_ang</span><span class="p">)</span>
+</span><span id="__span-2-75"><a id="__codelineno-2-75" name="__codelineno-2-75" href="#__codelineno-2-75"></a>        <span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="p">(</span><span class="n">TOLERANCIA_REENGANCHE</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">avanzando</span> <span class="k">else</span> <span class="n">TOLERANCIA</span><span class="p">):</span>
+</span><span id="__span-2-76"><a id="__codelineno-2-76" name="__codelineno-2-76" href="#__codelineno-2-76"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">avanzando</span> <span class="o">=</span> <span class="kc">False</span>
+</span><span id="__span-2-77"><a id="__codelineno-2-77" name="__codelineno-2-77" href="#__codelineno-2-77"></a>            <span class="n">dur</span> <span class="o">=</span> <span class="n">DUR_MIN</span> <span class="o">+</span> <span class="mf">0.0</span>
+</span><span id="__span-2-78"><a id="__codelineno-2-78" name="__codelineno-2-78" href="#__codelineno-2-78"></a>            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">auto</span><span class="p">:</span>
+</span><span id="__span-2-79"><a id="__codelineno-2-79" name="__codelineno-2-79" href="#__codelineno-2-79"></a>                <span class="n">dur</span> <span class="o">=</span> <span class="mf">0.8</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">giro</span>
+</span><span id="__span-2-80"><a id="__codelineno-2-80" name="__codelineno-2-80" href="#__codelineno-2-80"></a>            <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-2-81"><a id="__codelineno-2-81" name="__codelineno-2-81" href="#__codelineno-2-81"></a>                <span class="n">dur</span> <span class="o">=</span> <span class="mf">0.18</span> <span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.12</span> <span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.07</span>
+</span><span id="__span-2-82"><a id="__codelineno-2-82" name="__codelineno-2-82" href="#__codelineno-2-82"></a>            <span class="n">dur</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">DUR_MIN</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">DUR_MAX</span><span class="p">,</span> <span class="n">dur</span><span class="p">))</span>
+</span><span id="__span-2-83"><a id="__codelineno-2-83" name="__codelineno-2-83" href="#__codelineno-2-83"></a>            <span class="n">w</span> <span class="o">=</span> <span class="n">SIGNO_GIRO</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="n">e_ang</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">fuerza</span>
+</span><span id="__span-2-84"><a id="__codelineno-2-84" name="__codelineno-2-84" href="#__codelineno-2-84"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">izq</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">der</span> <span class="o">=</span> <span class="o">-</span><span class="n">w</span><span class="p">,</span> <span class="n">w</span>
+</span><span id="__span-2-85"><a id="__codelineno-2-85" name="__codelineno-2-85" href="#__codelineno-2-85"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">ultimo</span> <span class="o">=</span> <span class="p">(</span><span class="n">e_ang</span><span class="p">,</span> <span class="n">dur</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">fuerza</span><span class="p">)</span>
+</span><span id="__span-2-86"><a id="__codelineno-2-86" name="__codelineno-2-86" href="#__codelineno-2-86"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">fase</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">hasta</span> <span class="o">=</span> <span class="s1">'PULSO'</span><span class="p">,</span> <span class="n">ahora</span> <span class="o">+</span> <span class="n">dur</span>
+</span><span id="__span-2-87"><a id="__codelineno-2-87" name="__codelineno-2-87" href="#__codelineno-2-87"></a>            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">izq</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">der</span><span class="p">,</span> <span class="n">e_dist</span><span class="p">,</span> <span class="n">e_ang</span><span class="p">,</span> <span class="s1">'PULSO'</span>
+</span><span id="__span-2-88"><a id="__codelineno-2-88" name="__codelineno-2-88" href="#__codelineno-2-88"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">avanzando</span> <span class="o">=</span> <span class="kc">True</span>
+</span><span id="__span-2-89"><a id="__codelineno-2-89" name="__codelineno-2-89" href="#__codelineno-2-89"></a>        <span class="n">v</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">ORDEN_MIN_AVANCE</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">LIMITE_AVANCE</span><span class="p">,</span> <span class="n">KP_AVANCE</span> <span class="o">*</span> <span class="n">e_dist</span><span class="p">))</span>
+</span><span id="__span-2-90"><a id="__codelineno-2-90" name="__codelineno-2-90" href="#__codelineno-2-90"></a>        <span class="n">err</span> <span class="o">=</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="n">RUMBO_ZONA_MUERTA</span> <span class="k">else</span> <span class="n">e_ang</span>
+</span><span id="__span-2-91"><a id="__codelineno-2-91" name="__codelineno-2-91" href="#__codelineno-2-91"></a>        <span class="n">w</span> <span class="o">=</span> <span class="n">SIGNO_GIRO</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="o">-</span><span class="n">RUMBO_MAX</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">RUMBO_MAX</span><span class="p">,</span> <span class="n">KP_RUMBO</span> <span class="o">*</span> <span class="n">err</span><span class="p">))</span>
+</span><span id="__span-2-92"><a id="__codelineno-2-92" name="__codelineno-2-92" href="#__codelineno-2-92"></a>        <span class="k">return</span> <span class="n">lim</span><span class="p">(</span><span class="n">v</span> <span class="o">-</span> <span class="n">w</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">trim</span><span class="p">),</span> <span class="n">lim</span><span class="p">(</span><span class="n">v</span> <span class="o">+</span> <span class="n">w</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">trim</span><span class="p">),</span> <span class="n">e_dist</span><span class="p">,</span> <span class="n">e_ang</span><span class="p">,</span> <span class="s1">'AVANZA'</span>
+</span></code></pre></div>
+<p><strong>Nota sobre el código:</strong> el programa del Proyecto Final se desarrolló con asistencia de Claude (IA). Todos los integrantes del equipo deben poder explicar cómo funciona cada parte, incluida la visión.</p>
+<hr />
+<h2 id="video-de-demostracion">Video de demostración</h2>
+<p><a href="../img_proyecto_2/deteccion.mp4"><em>Detección del carro, la pelota y el objetivo funcionando</em></a> <br>
+<strong>se pierde un poco la conexion pues la pelota es de dos colores y no la detecta bien (era la unica q teniamos para probar el codigo). Funciona mejor con una pelota de un mismo color</strong></p>
+<hr />
+<h2 id="requisitos-vs-resultados">Requisitos vs. resultados</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Requisito</th>
+<th>¿Se cumple?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Detecta el carro y el objetivo con la cámara</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Calcula errores de distancia y de ángulo</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Envía velocidades al carro por Bluetooth</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Autonomía real: nadie manda comandos tras activar</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Failsafe en ≤ 1 s (se prueba cerrando el script)</td>
+<td>Sí (el carro se detiene a los 500 ms)</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Paro desde la PC con una tecla</td>
+<td>Sí (ESPACIO)</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>Marcador plano, ≥ 5 cm, con borde blanco y borde superior al frente</td>
+<td>Sí (6 cm)</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Parámetros documentados (ganancias, HSV, FPS, latencia)</td>
+<td>Sí (FPS y latencia en la sección Mediciones)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>¿Se demostró en vivo?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N1</td>
+<td>Sí (≈ 9 s)</td>
+</tr>
+<tr>
+<td>N2</td>
+<td>Sí (≈ 10 s)</td>
+</tr>
+<tr>
+<td>N3</td>
+<td>Sí (≈ 40 s)</td>
+</tr>
+<tr>
+<td>N4</td>
+<td>Se probó la esquiva del rival; el partido 1v1 completo se juega en el torneo</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="lecciones-aprendidas">Lecciones aprendidas</h2>
+<ol>
+<li><em>Medir la latencia y aislar el giro antes de ajustar ganancias</em><br />
+   El carro oscilaba de izquierda a derecha no por mala ganancia, sino porque la cámara tarda en ver lo que el carro ya hizo y los motores tienen zona muerta. Un control continuo no se arregla con ese retraso; uno por pulsos (girar, parar, esperar a la cámara, decidir) sí.</li>
+<li><em>Girar en el sitio pide más fuerza que avanzar</em><br />
+   Con la misma orden el carro avanzaba pero solo zumbaba al girar. La fuerza mínima para girar es mayor, y la rampa de aceleración del firmware se come los pulsos cortos.</li>
+<li><em>Confirmar qué es "la pelota" antes de activar el carro</em><br />
+   Con un rango de color muy amplio, el carro persiguió un zapato. Enseñar el color con un clic, revisar la máscara y filtrar por tamaño y forma evitó los falsos positivos.</li>
+<li><em>El cableado también cuenta como código</em><br />
+   Motores soldados en espejo hacían parecer que el "frente" y el sentido de giro estaban invertidos. Antes de cambiar el programa, verificar la parte física.</li>
+<li><em>Las distancias en píxeles dependen de la cámara</em><br />
+   Al cambiar de cámara hay que reajustar radios de rodeo y de esquiva, y volver a calibrar el frente y el color. También conviene probar con la cámara de la competencia lo antes posible.</li>
+<li><em>Guardar una versión que funciona antes de mejorar</em><br />
+   Cuando una mejora empeoró el comportamiento, volver a los valores originales ahorró tiempo.</li>
+</ol>
+<p><br></p>
+<h2 id="reflexion-individual">Reflexión individual</h2>
+<p><strong>ANDY</strong> <br>
+Con este proyecto aprendí mucho más de lo que esperaba sobre cómo se arma un carro desde cero. Aprendí a soldar con el cautín y cómo se conectan y trabajan en conjunto todos los componentes: el ESP32, el driver de motores, los motores y la alimentación. Antes veía cada pieza por separado; ahora entiendo cómo se comunican entre sí y por qué cada conexión importa.
+<br><br>
+Lo que más me dejó claro la importancia de cuidar los detalles fue un error de soldadura. Al soldar los cables de los motores al revés se invirtió la polaridad, y eso hizo que el carro girara hacia el lado contrario y que pareciera que su "frente" estaba al revés. Pasé tiempo pensando que era un problema del programa. Aprendí que un detalle físico puede cambiar todo el comportamiento y que conviene revisar primero lo físico antes de culpar al código. También aprendí que ese tipo de error se puede corregir de varias formas más sencillas que rehacer todo: volver a soldar o invertir el sentido del motor desde la programación.
+<br><br>
+Entendí también por qué la programación es tan importante: el carro solo obedece, y todo lo que "piensa" (ver la pelota, decidir hacia dónde ir, esquivar al rival) lo decide el programa de la computadora. Ver cómo cada parámetro cambia lo que hace el carro me ayudó a entender cómo funciona un sistema que percibe y actúa.
+<br><br>
+Este proyecto lo desarrollé con apoyo de Claude, una herramienta de inteligencia artificial. Me ayudó a escribir el código y a resolver las fallas, y yo probé el carro, soldé, calibré y reporté lo que pasaba para ir corrigiendo. Por eso me comprometo a poder explicar con mis propias palabras cómo funciona cada parte, incluida la visión.
+<br><br>
+Si lo hiciera de nuevo, revisaría el cableado desde el principio, probaría los motores antes de armar todo y guardaría una versión que funcione antes de hacer cambios.</p>
+<h2 id="resultado-final">Resultado Final</h2>
+<p><img alt="Carro final" src="../img_proyecto_2/carro_con_aruco.jpeg" width="60%" /> <br>
+<em>Carro final con el marcador ID 2 montado</em> <br></p>
+<p><img alt="Detección en pantalla" src="../img_proyecto_2/pantalla_deteccion.png" width="70%" /> <br>
+<em>Pantalla del programa: carro, pelota, portería y objetivo detectados</em> <br></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.tooltips", "navigation.sections"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

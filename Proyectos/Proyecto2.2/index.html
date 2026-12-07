@@ -1,0 +1,2177 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Curso de Introducción a la Mecatrónica — IBERO Puebla">
+      
+      
+      
+      
+        <link rel="prev" href="../Proyecto2.1/">
+      
+      
+        <link rel="next" href="../../Reflexiones/VisionMecatronicaAndy/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Proyecto 2 - Johan - Introducción a la Mecatrónica</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.5.2/css/all.css">
+    
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#proyecto-final-carro-autonomo-futbol-de-robots-vsss" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Introducción a la Mecatrónica" class="md-header__button md-logo" aria-label="Introducción a la Mecatrónica" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Introducción a la Mecatrónica
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Proyecto 2 - Johan
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="purple" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Introducción a la Mecatrónica" class="md-nav__button md-logo" aria-label="Introducción a la Mecatrónica" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Introducción a la Mecatrónica
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prácticas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Prácticas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Practicas/Practica1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Practicas/Practica2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Practicas/Practica3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Practicas/Practica4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Practicas/Practica5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Practicas/Practica6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Practicas/Practica7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Practicas/Practica8.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practica 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyectos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proyectos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Proyecto1.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto 1 - Andy, Fran
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Proyecto1.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto 1 - Johan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Proyecto2.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto 2 - Andy, Fran
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto 2 - Johan
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto 2 - Johan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objetivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objetivo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arquitectura-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura del sistema
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Arquitectura del sistema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#los-mensajes-entre-la-laptop-y-el-carro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los mensajes entre la laptop y el carro
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vision-como-el-programa-ve-la-cancha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visión: cómo el programa "ve" la cancha
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visión: cómo el programa &#34;ve&#34; la cancha">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-el-carro-marcador-aruco-id-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. El carro: marcador ArUco ID 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-la-pelota-color-verde-forma-redonda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. La pelota: color verde + forma redonda
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#control-del-error-al-movimiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control: del error al movimiento
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Control: del error al movimiento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#los-dos-errores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los dos errores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dos-pid-y-mezcla-de-ruedas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dos PID y mezcla de ruedas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#como-decide-en-cada-cuadro-n1-y-n2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cómo decide en cada cuadro (N1 y N2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#n3-estrategia-para-anotar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        N3: estrategia para anotar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#firmware-del-esp32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firmware del ESP32
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seguridad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seguridad
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parametros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parámetros
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pruebas-y-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pruebas y resultados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pruebas y resultados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#video-de-funcionamiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Video de funcionamiento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bitacora-de-fallas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bitácora de fallas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requisitos-vs-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos vs resultados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Código
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lecciones-aprendidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lecciones aprendidas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reflexiones-individuales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reflexiones individuales
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflexiones
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reflexiones
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Reflexiones/VisionMecatronicaAndy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision Mecatronica, Andy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Reflexiones/VisionMecatronicaJohan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision Mecatronica, Johan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objetivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objetivo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arquitectura-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arquitectura del sistema
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Arquitectura del sistema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#los-mensajes-entre-la-laptop-y-el-carro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los mensajes entre la laptop y el carro
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vision-como-el-programa-ve-la-cancha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visión: cómo el programa "ve" la cancha
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Visión: cómo el programa &#34;ve&#34; la cancha">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-el-carro-marcador-aruco-id-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. El carro: marcador ArUco ID 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-la-pelota-color-verde-forma-redonda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. La pelota: color verde + forma redonda
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#control-del-error-al-movimiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control: del error al movimiento
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Control: del error al movimiento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#los-dos-errores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Los dos errores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dos-pid-y-mezcla-de-ruedas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dos PID y mezcla de ruedas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#como-decide-en-cada-cuadro-n1-y-n2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cómo decide en cada cuadro (N1 y N2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#n3-estrategia-para-anotar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        N3: estrategia para anotar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#firmware-del-esp32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firmware del ESP32
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seguridad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seguridad
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parametros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parámetros
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pruebas-y-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pruebas y resultados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pruebas y resultados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#video-de-funcionamiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Video de funcionamiento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bitacora-de-fallas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bitácora de fallas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requisitos-vs-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos vs resultados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Código
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lecciones-aprendidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lecciones aprendidas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reflexiones-individuales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reflexiones individuales
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="proyecto-final-carro-autonomo-futbol-de-robots-vsss">Proyecto Final: Carro Autónomo (Fútbol de robots VSSS)</h1>
+<p><strong>Institución:</strong> Universidad Iberoamericana Puebla<br />
+<strong>Materia:</strong> Introducción a la Mecatrónica<br />
+<strong>Periodo:</strong> Otoño 2026<br />
+<strong>Integrantes:</strong>  </p>
+<ul>
+<li>Daniel Alejandro Trejo Macías  </li>
+<li>Carlos Mario Díaz Moscoso  </li>
+<li>Johan Mauricio Cerqueda Rojas  </li>
+<li>Jose Pablo Sánchez Guerrero  </li>
+<li>Abraham Ramírez García  </li>
+</ul>
+<p><strong>Equipo:</strong> Grupo A, equipo 3 (marcador ArUco <strong>ID 3</strong>)</p>
+<div class="admonition abstract">
+<p class="admonition-title">En resumen</p>
+<p>Convertimos el carro del Proyecto 1 en un <strong>robot autónomo que juega fútbol solo</strong>. Un celular con DroidCam funciona como cámara sobre la cancha, la laptop detecta el carro y la pelota verde con OpenCV, decide con dos PID hacia dónde moverse y le manda las velocidades al ESP32 por Bluetooth.</p>
+<p><strong>Resultado:</strong> en la demostración con la maestra el carro <strong>cumplió los niveles N1, N2 y N3</strong>. En el torneo no pudimos jugar por problemas con la conexión de internet del lugar.</p>
+</div>
+<h2 id="objetivo">Objetivo</h2>
+<p>En el Proyecto 1 el carro se manejaba con un control de Xbox. En el Proyecto Final <strong>nadie lo maneja: el carro juega solo</strong>. Es una versión simplificada (1 contra 1) de la categoría IEEE Very Small Size Soccer (VSSS) de la LARC, usando el mismo carro que construimos en el Proyecto 1.</p>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>El carro logra…</th>
+<th>Nuestro resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N1 · Navegar</td>
+<td>Llegar solo a un marcador objetivo (ID 0) y detenerse</td>
+<td>✅ Cumplido</td>
+</tr>
+<tr>
+<td>N2 · Cazar</td>
+<td>Llegar solo a la pelota, detectada por color y sin marcador</td>
+<td>✅ Cumplido</td>
+</tr>
+<tr>
+<td>N3 · Anotar</td>
+<td>Empujar la pelota y meter gol en portería vacía</td>
+<td>✅ Cumplido</td>
+</tr>
+<tr>
+<td>N4 · Competir</td>
+<td>Jugar 1 contra 1 contra otro carro autónomo en el torneo</td>
+<td>❌ No se pudo (conexión)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="arquitectura-del-sistema">Arquitectura del sistema</h2>
+<p>La idea principal: <strong>la laptop piensa y el carro obedece</strong>. Todo el procesamiento vive en la laptop; el carro solo recibe las velocidades de sus ruedas. El ciclo se repite con cada cuadro de la cámara.</p>
+<pre class="mermaid"><code>flowchart LR
+    A["📱 Celular con DroidCam&lt;br/&gt;(cámara sobre la cancha)"] -- "Wi-Fi&lt;br/&gt;video" --&gt; B["💻 Laptop (Python + OpenCV)&lt;br/&gt;1. Detecta el carro (ArUco ID 3)&lt;br/&gt;2. Detecta la pelota verde&lt;br/&gt;3. Calcula los errores&lt;br/&gt;4. PID de giro y de avance"]
+    B -- "Bluetooth&lt;br/&gt;M,izq,der" --&gt; C["🔌 ESP32&lt;br/&gt;+ puente H TB6612FNG"]
+    C --&gt; D["⚙️ Motores izquierdo&lt;br/&gt;y derecho"]
+    D -. "el carro se mueve&lt;br/&gt;y la cámara vuelve a medir" .-&gt; A</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cámara</td>
+<td>Un <strong>celular con la app DroidCam</strong>, fijo sobre la cancha. Manda el video a la laptop por Wi-Fi (los dos en la misma red)</td>
+</tr>
+<tr>
+<td>Laptop</td>
+<td>Corre <code>proyecto_final.py</code>: ve el carro y la pelota, calcula qué tan lejos y qué tan chueco está el carro, y decide las velocidades</td>
+</tr>
+<tr>
+<td>ESP32</td>
+<td>Corre <code>carro_futbol.ino</code>: recibe las velocidades por Bluetooth y mueve los motores. Si dejan de llegar órdenes, se detiene solo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="los-mensajes-entre-la-laptop-y-el-carro">Los mensajes entre la laptop y el carro</h3>
+<p>La laptop le habla al carro con mensajes de texto muy cortos:</p>
+<table>
+<thead>
+<tr>
+<th>Mensaje</th>
+<th>Qué significa</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>M,izq,der</code></td>
+<td>Velocidad de cada rueda, de −255 (atrás) a 255 (adelante)</td>
+<td><code>M,150,150</code> avanza recto · <code>M,100,-100</code> gira en su lugar a la derecha</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>Alto total</td>
+<td>Se manda con la tecla <code>ESPACIO</code> y siempre al cerrar el programa</td>
+</tr>
+<tr>
+<td><code>K</code></td>
+<td>Patear con el servo</td>
+<td>Tecla <code>k</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Un mensaje en cada ciclo</p>
+<p>La laptop manda <code>M,izq,der</code> en <strong>cada cuadro</strong>, aunque sea <code>M,0,0</code>. Así el carro sabe que la conexión sigue viva; si deja de recibir mensajes, frena solo (failsafe).</p>
+</div>
+<h2 id="vision-como-el-programa-ve-la-cancha">Visión: cómo el programa "ve" la cancha</h2>
+<p>El programa tiene que encontrar dos cosas en cada imagen: <strong>el carro</strong> y <strong>la pelota</strong>. Cada una se detecta de forma distinta.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>El carro</th>
+<th>La pelota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Cómo se reconoce?</td>
+<td>Por su marcador ArUco</td>
+<td>Por su color verde y su forma redonda</td>
+</tr>
+<tr>
+<td>¿Qué se obtiene?</td>
+<td>Posición <strong>y hacia dónde apunta</strong></td>
+<td>Solo su posición</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-el-carro-marcador-aruco-id-3">1. El carro: marcador ArUco ID 3</h3>
+<p>Un marcador ArUco es un cuadro blanco y negro, parecido a un código QR, que OpenCV reconoce muy rápido. Al nuestro le tocó el <strong>ID 3</strong> del diccionario <code>DICT_4X4_50</code>.</p>
+<figure>
+<p><img alt="Marcador ArUco ID 3" src="../recursos/imgs/PF_aruco_id3.png" width="200" />
+  </p>
+<figcaption>Figura 1. Nuestro marcador: ArUco DICT_4X4_50, ID 3.</figcaption>
+</figure>
+<p>Lo imprimimos en papel mate de <strong>7.2 × 7.2 cm</strong>, con su borde blanco, pegado plano sobre el carro y con el borde superior hacia el frente. De ese marcador el programa saca:</p>
+<ul>
+<li><strong>Posición:</strong> el centro del marcador (promedio de sus 4 esquinas).</li>
+<li><strong>Hacia dónde apunta (heading):</strong> la dirección del centro hacia el punto medio del borde superior.</li>
+</ul>
+<p><img alt="Pose con ArUco" src="../recursos/imgs/PF_pose_aruco.jpg" />
+<em>Figura 2. Cómo se obtiene la pose del carro con las esquinas del marcador (fuente: presentación "Visión 101: Aplicaciones proyecto").</em></p>
+<div class="admonition info">
+<p class="admonition-title">Distancias en centímetros</p>
+<p>Como sabemos que el marcador mide 7.2 cm, el programa calcula <strong>cuántos píxeles equivalen a un centímetro</strong>. Así todas las distancias se ajustan en cm y funcionan igual aunque la cámara esté más alta o más baja:</p>
+<div class="arithmatex">\[
+\text{px/cm} = \sqrt{\frac{\text{área del marcador en px}^2}{7.2 \times 7.2\ \text{cm}^2}}
+\]</div>
+</div>
+<h3 id="2-la-pelota-color-verde-forma-redonda">2. La pelota: color verde + forma redonda</h3>
+<p>La pelota no lleva marcador, así que se busca por color. Se usa el espacio de color <strong>HSV</strong>, que separa el color (H) del brillo (V), y por eso aguanta mejor los cambios de luz.</p>
+<pre class="mermaid"><code>flowchart LR
+    A["Imagen&lt;br/&gt;de la cámara"] --&gt; B["Pasar&lt;br/&gt;a HSV"]
+    B --&gt; C["Máscara:&lt;br/&gt;solo lo verde"]
+    C --&gt; D["Limpiar:&lt;br/&gt;rellenar huecos&lt;br/&gt;y quitar puntos"]
+    D --&gt; E{"¿La mancha&lt;br/&gt;es redonda?"}
+    E -- sí --&gt; F["✅ Centro (x, y)&lt;br/&gt;de la pelota"]
+    E -- no --&gt; G["Se descarta"]</code></pre>
+<ol>
+<li><strong>HSV:</strong> se suaviza la imagen y se convierte a HSV.</li>
+<li><strong>Máscara verde:</strong> queda en blanco solo lo que está dentro del rango de verde.</li>
+<li><strong>Limpieza:</strong> primero un <strong>cierre</strong> para rellenar los huecos y unir los pedazos de la pelota que dejan los brillos o sombras, y después una <strong>apertura</strong> para quitar los puntos sueltos del fondo.</li>
+<li><strong>Forma:</strong> de todas las manchas verdes, solo se acepta la que es <strong>redonda</strong>. Así otras cosas verdes de la cancha no se confunden con la pelota.</li>
+<li><strong>Centro:</strong> se calcula el centro de la mancha.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Calibración con un clic</p>
+<p>Para no ajustar los colores a mano, basta con <strong>hacer clic sobre la pelota</strong>: el programa mide su color, tamaño y forma y ajusta todo solo. Con la tecla <code>g</code> se guarda en <code>calibracion.json</code> y se carga sola la siguiente vez.</p>
+</div>
+<h2 id="control-del-error-al-movimiento">Control: del error al movimiento</h2>
+<h3 id="los-dos-errores">Los dos errores</h3>
+<p>Con la posición del carro y la del objetivo (el marcador ID 0 o la pelota), el programa calcula dos errores:</p>
+<p><img alt="Errores" src="../recursos/imgs/PF_errores.jpg" />
+<em>Figura 3. Error de distancia y error de ángulo (fuente: presentación "Visión 101: Aplicaciones proyecto").</em></p>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Pregunta que responde</th>
+<th>Controla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>e_dist</code></td>
+<td>¿Qué tan <strong>lejos</strong> está el carro del objetivo?</td>
+<td>La velocidad de avance <span class="arithmatex">\(v\)</span></td>
+</tr>
+<tr>
+<td><code>e_ang</code></td>
+<td>¿Qué tan <strong>chueco</strong> está el carro respecto al objetivo?</td>
+<td>La velocidad de giro <span class="arithmatex">\(w\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="arithmatex">\[
+e_{dist} = \sqrt{(x_o - x_c)^2 + (y_o - y_c)^2}
+\qquad
+e_{ang} = \operatorname{atan2}\big(\sin(\alpha - \theta),\ \cos(\alpha - \theta)\big),\quad \alpha = \operatorname{atan2}(y_o - y_c,\ x_o - x_c)
+\]</div>
+<div class="admonition warning">
+<p class="admonition-title">Por qué se normaliza el ángulo</p>
+<p>El error de ángulo siempre se deja entre −180° y 180°. Sin esto, un error de 350° haría que el carro diera la vuelta larga en lugar de girar 10° hacia el otro lado.</p>
+</div>
+<h3 id="dos-pid-y-mezcla-de-ruedas">Dos PID y mezcla de ruedas</h3>
+<p>Cada error entra a su propio PID: uno calcula cuánto <strong>girar</strong> (<span class="arithmatex">\(w\)</span>) y otro cuánto <strong>avanzar</strong> (<span class="arithmatex">\(v\)</span>). Después se combinan en la velocidad de cada rueda:</p>
+<div class="arithmatex">\[
+\text{izq} = v - w \qquad \text{der} = v + w
+\]</div>
+<p>El carro no tiene volante: gira porque una rueda va más rápido que la otra. Si las dos van igual, avanza recto.</p>
+<h3 id="como-decide-en-cada-cuadro-n1-y-n2">Cómo decide en cada cuadro (N1 y N2)</h3>
+<pre class="mermaid"><code>flowchart TD
+    A["Posición del carro&lt;br/&gt;y del objetivo"] --&gt; B["Calcular e_dist y e_ang"]
+    B --&gt; C{"¿Está cerca?"}
+    C -- no --&gt; D["Avanza y gira con los PID&lt;br/&gt;(si está muy chueco, avanza menos)"]
+    C -- sí --&gt; E{"¿Está de frente?"}
+    E -- no --&gt; F["Se queda en su lugar&lt;br/&gt;y solo gira"]
+    E -- sí --&gt; G{"¿Qué nivel?"}
+    G -- N1 --&gt; H["🛑 Se detiene"]
+    G -- N2 --&gt; I["⚽ Empuja la pelota&lt;br/&gt;corrigiendo el giro"]</code></pre>
+<p>Lo que le agregamos al control básico:</p>
+<ul>
+<li><strong>Llegar de frente:</strong> solo cuenta como "llegó" si está cerca <strong>y</strong> apuntando al objetivo. Así empuja la pelota con el centro del frente y no con una esquina.</li>
+<li><strong>Avance suave:</strong> entre más chueco está el carro, más lento avanza; si está muy chueco, solo gira.</li>
+<li><strong>Empujar (N2):</strong> al llegar de frente a la pelota no se detiene, sigue empujándola y corrigiendo para no perderla.</li>
+</ul>
+<h3 id="n3-estrategia-para-anotar">N3: estrategia para anotar</h3>
+<p>Para meter gol no basta con ir a la pelota: si el carro llega por el lado equivocado, la mete en su propia portería. Por eso primero se coloca <strong>detrás de la pelota</strong> y luego empuja hacia la portería (que se marca con clic derecho).</p>
+<table>
+<thead>
+<tr>
+<th>Punto</th>
+<th>Dónde está</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>Detrás de la pelota, en línea con la portería</td>
+<td>Lugar desde donde se empieza a empujar</td>
+</tr>
+<tr>
+<td><strong>W</strong></td>
+<td>A un lado de la pelota</td>
+<td>Rodearla si está en medio del camino hacia A</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>Más allá de la pelota, hacia la portería</td>
+<td>Hacia donde se empuja</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; APROXIMAR
+    APROXIMAR --&gt; RODEAR: la pelota estorba
+    APROXIMAR --&gt; EMPUJAR: detrás y alineado
+    RODEAR --&gt; IR_A: ya rodeó la pelota
+    IR_A --&gt; EMPUJAR: detrás y alineado
+    IR_A --&gt; APROXIMAR: la pelota se movió
+    EMPUJAR --&gt; APROXIMAR: se desalineó
+    EMPUJAR --&gt; [*]: ¡GOL!</code></pre>
+<h2 id="firmware-del-esp32">Firmware del ESP32</h2>
+<p>El ESP32 corre <a href="https://github.com/Josepablo-png/Planeta-vegeta-/blob/main/ProyectoFinal/carro_futbol/carro_futbol.ino"><code>carro_futbol.ino</code></a>. Tiene dos modos que se eligen con una constante: <code>MODO_AUTONOMO 1</code> (obedece a la laptop por <strong>Bluetooth Classic</strong>, el del Proyecto Final) y <code>MODO_AUTONOMO 0</code> (control de Xbox, el del Proyecto 1). En Windows se empareja con el nombre <code>CarroFutbol_ID3</code>.</p>
+<pre class="mermaid"><code>flowchart LR
+    A["Llega un mensaje&lt;br/&gt;por Bluetooth"] --&gt; B{"¿Qué es?"}
+    B -- "M,izq,der" --&gt; C["Ajusta la velocidad&lt;br/&gt;de cada rueda"]
+    B -- "S" --&gt; D["Alto"]
+    B -- "K" --&gt; E["Patada&lt;br/&gt;con el servo"]
+    F{"¿Pasaron 500 ms&lt;br/&gt;sin mensajes?"} -- sí --&gt; G["🛑 FAILSAFE:&lt;br/&gt;alto total"]</code></pre>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Failsafe</strong></td>
+<td>Si pasan <strong>500 ms</strong> sin mensajes, las ruedas se detienen y el LED parpadea. Con mensajes llegando, el LED queda fijo</td>
+</tr>
+<tr>
+<td>PWM mínimo</td>
+<td>Cualquier velocidad distinta de 0 se ajusta para no bajar de 110, porque con menos los motores no arrancan</td>
+</tr>
+<tr>
+<td>Rampa</td>
+<td>La velocidad sube poco a poco (15 unidades cada 10 ms); frenar es inmediato</td>
+</tr>
+<tr>
+<td>Ajustes de ruedas</td>
+<td>Corrige en software qué salida del puente H es cada rueda, su sentido y su balance</td>
+</tr>
+<tr>
+<td>Diagnóstico</td>
+<td>Por el Monitor Serie describe cada movimiento en palabras ("AVANZA RECTO", "GIRA EN SU SITIO A LA DERECHA"…) y avisa si el último reinicio fue por bajo voltaje</td>
+</tr>
+</tbody>
+</table>
+<details class="note">
+<summary>Conexiones del ESP32 (clic para ver)</summary>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Pin del ESP32</th>
+<th>Pin del componente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PWM motor A</td>
+<td>GPIO14</td>
+<td>PWMA (TB6612FNG)</td>
+</tr>
+<tr>
+<td>Dirección motor A</td>
+<td>GPIO27 / GPIO26</td>
+<td>AIN1 / AIN2</td>
+</tr>
+<tr>
+<td>Dirección motor B</td>
+<td>GPIO25 / GPIO33</td>
+<td>BIN1 / BIN2</td>
+</tr>
+<tr>
+<td>PWM motor B</td>
+<td>GPIO32</td>
+<td>PWMB</td>
+</tr>
+<tr>
+<td>Standby del driver</td>
+<td>GPIO4</td>
+<td>STBY</td>
+</tr>
+<tr>
+<td>Señal del servo</td>
+<td>GPIO13</td>
+<td>Señal (SG90)</td>
+</tr>
+<tr>
+<td>LED indicador</td>
+<td>GPIO2</td>
+<td>LED integrado</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2 id="seguridad">Seguridad</h2>
+<table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Cómo funciona</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arranca detenido</td>
+<td>El carro solo se mueve cuando se elige un nivel</td>
+</tr>
+<tr>
+<td>Paro desde la PC</td>
+<td><code>ESPACIO</code> lo detiene de inmediato</td>
+</tr>
+<tr>
+<td>Failsafe</td>
+<td>Sin mensajes durante 500 ms, el ESP32 frena solo</td>
+</tr>
+<tr>
+<td>Sin imagen o sin objetivo</td>
+<td>Si la cámara se corta o no se ve el carro, el objetivo o la pelota, la velocidad es 0</td>
+</tr>
+<tr>
+<td>Reconexión</td>
+<td>Si el Bluetooth se cae y vuelve, el programa pasa a paro por seguridad</td>
+</tr>
+<tr>
+<td>Al salir</td>
+<td>Siempre manda <code>S</code>: nunca se deja el carro andando</td>
+</tr>
+</tbody>
+</table>
+<h2 id="parametros">Parámetros</h2>
+<p>Todo se ajusta en vivo con deslizadores en dos ventanas ("Controles: vision" y "Controles: control"). Estos son los valores con los que arranca el programa:</p>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID del carro / ID del objetivo</td>
+<td>3 / 0</td>
+</tr>
+<tr>
+<td>Color de la pelota (HSV)</td>
+<td>H 35–85, S ≥ 80, V ≥ 50</td>
+</tr>
+<tr>
+<td>PID de giro</td>
+<td>Kp = 120, Ki = 0, Kd = 8</td>
+</tr>
+<tr>
+<td>PID de avance</td>
+<td>Kp = 6.0 por cm, Ki = 0, Kd = 0</td>
+</tr>
+<tr>
+<td>Distancia para "llegó"</td>
+<td>15 cm</td>
+</tr>
+<tr>
+<td>Ángulo para "de frente"</td>
+<td>menos de 8°</td>
+</tr>
+<tr>
+<td>Velocidad al empujar</td>
+<td>150 de 255</td>
+</tr>
+</tbody>
+</table>
+<details class="note">
+<summary>Todos los parámetros (clic para ver)</summary>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diccionario ArUco</td>
+<td><code>DICT_4X4_50</code></td>
+</tr>
+<tr>
+<td>Tamaño del marcador</td>
+<td>7.2 × 7.2 cm</td>
+</tr>
+<tr>
+<td>Limpieza de la máscara</td>
+<td>Cierre 9 px, apertura 3 px, área mínima 150 px²</td>
+</tr>
+<tr>
+<td>Forma de la pelota</td>
+<td>Circularidad ≥ 0.75, relleno ≥ 0.70</td>
+</tr>
+<tr>
+<td>Límites de los PID</td>
+<td>Giro 180, avance 200</td>
+</tr>
+<tr>
+<td>Umbral de aproximación (N3)</td>
+<td>18 cm</td>
+</tr>
+<tr>
+<td>Distancia del punto A detrás de la pelota</td>
+<td>20 cm</td>
+</tr>
+<tr>
+<td>Radio para rodear la pelota</td>
+<td>22 cm</td>
+</tr>
+<tr>
+<td>Gira primero si el error es mayor a</td>
+<td>30°</td>
+</tr>
+<tr>
+<td>Ángulo de empuje (N3)</td>
+<td>35°</td>
+</tr>
+<tr>
+<td>Signo de giro</td>
+<td>−1</td>
+</tr>
+<tr>
+<td>Resolución de trabajo</td>
+<td>640 × 480</td>
+</tr>
+<tr>
+<td>PWM mínimo (firmware)</td>
+<td>110</td>
+</tr>
+<tr>
+<td>Failsafe (firmware)</td>
+<td>500 ms</td>
+</tr>
+</tbody>
+</table>
+</details>
+<div class="admonition note">
+<p class="admonition-title">FPS y latencia</p>
+<p>No los medimos. El programa muestra los FPS en pantalla y guarda un registro (<code>log.csv</code>) de cada ciclo, pero no hicimos las mediciones de latencia que pedía la práctica.</p>
+</div>
+<h2 id="pruebas-y-resultados">Pruebas y resultados</h2>
+<p>Las pruebas las hicimos usando <strong>el celular como cámara con la app DroidCam</strong>, conectado por Wi-Fi a la laptop.</p>
+<div class="admonition failure">
+<p class="admonition-title">Torneo</p>
+<p>El carro <strong>no funcionó en el torneo</strong>: la conexión a internet del lugar no nos dejó mantener el enlace entre la cámara del celular y la laptop.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Demostración con la maestra</p>
+<p>Después le mostramos el carro a la maestra con nuestra propia conexión y <strong>funcionó correctamente, cumpliendo N1 (navegar), N2 (cazar la pelota) y N3 (anotar)</strong>.</p>
+</div>
+<h3 id="video-de-funcionamiento">Video de funcionamiento</h3>
+<iframe width="315" height="560" src="https://www.youtube.com/embed/LCi0_zI_6mM" title="Proyecto Final: Carro Autónomo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+<p><a href="https://www.youtube.com/shorts/LCi0_zI_6mM">Ver el video en YouTube</a></p>
+<h2 id="bitacora-de-fallas">Bitácora de fallas</h2>
+<table>
+<thead>
+<tr>
+<th>¿Qué falló?</th>
+<th>¿Cómo lo encontramos?</th>
+<th>¿Cómo lo resolvimos?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La conexión entre la cámara y el carro era muy difícil de mantener</td>
+<td>El video se trababa o se atrasaba y el Bluetooth se desconectaba mientras el carro navegaba</td>
+<td>Hicimos que la cámara y el Bluetooth trabajaran por separado, que el programa se reconecte solo y que al reconectar se detenga. Aun así, en el torneo la red no nos dejó conectar</td>
+</tr>
+<tr>
+<td>Uno de los motores no respondía bien</td>
+<td>El carro no avanzaba derecho y una rueda no reaccionaba a los comandos</td>
+<td>Encontramos que, sin querer, habíamos soldado mal unos cables. Revisamos las conexiones y las volvimos a soldar</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Otros ajustes que quedaron en el código:</strong></p>
+<ul>
+<li>Si el Bluetooth se atrasa, los mensajes viejos se descartan en lugar de trabar el programa.</li>
+<li>Las ruedas estaban cruzadas e invertidas respecto al puente H; se corrigió en el firmware.</li>
+<li>La rueda izquierda iba un poco más rápido; se balanceó al 90 %.</li>
+<li>Con velocidades bajas los motores no arrancaban; se fijó un PWM mínimo de 110.</li>
+<li>Para no confundir otras cosas verdes con la pelota, solo se aceptan manchas redondas.</li>
+</ul>
+<h2 id="requisitos-vs-resultados">Requisitos vs resultados</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Requisito</th>
+<th>¿Se cumplió?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Detecta el marcador ArUco del equipo (posición y orientación) en video en vivo</td>
+<td>✅ Sí</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>El carro navega de forma autónoma a un objetivo y se detiene (N1)</td>
+<td>✅ Sí</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Detecta la pelota por color (HSV); la pelota no lleva marcador</td>
+<td>✅ Sí</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Cero intervención humana en modo autónomo</td>
+<td>✅ Sí, en la demostración con la maestra</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Failsafe: sin comandos en ≤ 1 s, alto total</td>
+<td>✅ Sí (se detiene a los 500 ms)</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Paro desde la PC con una tecla</td>
+<td>✅ Sí (<code>ESPACIO</code>)</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>Marcador plano y horizontal, ≥ 5 cm por lado, con borde blanco y el borde superior al frente</td>
+<td>✅ Sí (7.2 cm)</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Parámetros documentados: ganancias PID, rangos HSV, FPS y latencia</td>
+<td>⚠️ Parcial: FPS y latencia no se midieron</td>
+</tr>
+</tbody>
+</table>
+<h2 id="codigo">Código</h2>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/Josepablo-png/Planeta-vegeta-/blob/main/ProyectoFinal/proyecto_final.py"><code>ProyectoFinal/proyecto_final.py</code></a></td>
+<td>Programa de la laptop: visión, PID y envío de mensajes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Josepablo-png/Planeta-vegeta-/blob/main/ProyectoFinal/carro_futbol/carro_futbol.ino"><code>ProyectoFinal/carro_futbol/carro_futbol.ino</code></a></td>
+<td>Firmware del ESP32</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Josepablo-png/Planeta-vegeta-/blob/main/ProyectoFinal/README.md"><code>ProyectoFinal/README.md</code></a></td>
+<td>Instrucciones de uso</td>
+</tr>
+</tbody>
+</table>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>opencv-contrib-python<span class="w"> </span>numpy<span class="w"> </span>pyserial
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python<span class="w"> </span>proyecto_final.py<span class="w"> </span>--puerto<span class="w"> </span>COM5<span class="w"> </span>--fuente<span class="w"> </span><span class="m">192</span>.168.1.50<span class="w">   </span><span class="c1"># IP que muestra DroidCam</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Tecla</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code> / <code>2</code> / <code>3</code></td>
+<td>Nivel N1 / N2 / N3</td>
+</tr>
+<tr>
+<td><code>ESPACIO</code></td>
+<td>Paro</td>
+</tr>
+<tr>
+<td><code>k</code></td>
+<td>Patear</td>
+</tr>
+<tr>
+<td>Clic izquierdo sobre la pelota</td>
+<td>Calibrar la pelota</td>
+</tr>
+<tr>
+<td>Clic derecho</td>
+<td>Marcar la portería</td>
+</tr>
+<tr>
+<td><code>g</code></td>
+<td>Guardar calibración</td>
+</tr>
+<tr>
+<td><code>q</code></td>
+<td>Salir</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lecciones-aprendidas">Lecciones aprendidas</h2>
+<ol>
+<li><strong>La conexión es parte del sistema:</strong> el mejor código no sirve si la cámara y el carro no se pueden comunicar. Hay que probar en las condiciones del lugar y tener un plan B (por ejemplo, una red propia o una cámara USB).</li>
+<li><strong>Revisar las soldaduras antes de culpar al código:</strong> una mala soldadura hizo que un motor no respondiera, y eso parecía un problema de control.</li>
+<li><strong>Medir mientras se prueba:</strong> no registramos FPS ni latencia, y son datos que ayudan a entender por qué el carro oscila o reacciona tarde.</li>
+</ol>
+<h2 id="reflexiones-individuales">Reflexiones individuales</h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Daniel</label><label for="__tabbed_1_2">Carlos Mario</label><label for="__tabbed_1_3">Johan</label><label for="__tabbed_1_4">Jose Pablo</label><label for="__tabbed_1_5">Abraham</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><strong>Daniel Alejandro Trejo Macías</strong></p>
+<p>Este proyecto me hizo ver la diferencia entre que algo funcione en la mesa y que funcione en la cancha. En el Proyecto 1 todo dependía de quien manejaba; aquí el carro tenía que decidir solo, y cada error se notaba de inmediato. Lo que más me costó fue entender cómo el error de ángulo se convierte en giro y por qué hay que normalizarlo; cuando lo vi en pantalla con la flecha del heading, por fin tuvo sentido. Me quedo con la frustración del torneo, porque sabíamos que el carro funcionaba y la conexión no nos dejó demostrarlo, pero también con la satisfacción de verlo funcionar frente a la maestra. Para la próxima llevaría siempre un plan B para la conexión.</p>
+</div>
+<div class="tabbed-block">
+<p><strong>Carlos Mario Díaz Moscoso</strong></p>
+<p>Lo que más aprendí fue a no confiar en que el hardware está bien solo porque ya funcionó antes. Pasamos tiempo buscando el problema en el código cuando en realidad era una soldadura mal hecha que hacía que un motor no respondiera. También me gustó trabajar con la visión: ver la máscara de la pelota y ajustar los deslizadores hasta que solo quedara la pelota hizo que entendiera mucho mejor qué hace cada paso. Si lo volviera a hacer, revisaría todas las conexiones antes de empezar a ajustar el control y mediría la latencia desde el principio.</p>
+</div>
+<div class="tabbed-block">
+<p><strong>Johan Mauricio Cerqueda Rojas</strong></p>
+<p>Este proyecto me enseñó lo importante que es la comunicación entre las partes de un sistema, y no solo entre nosotros como equipo. La cámara, la laptop y el carro tenían que hablar todo el tiempo, y cuando una conexión fallaba, todo lo demás dejaba de servir. Usar el celular con DroidCam fue una solución práctica para probar en cualquier lugar, pero también nos hizo depender de la red. Me quedo con haber entendido cómo funciona un lazo de control real: medir, calcular, actuar y volver a medir. Aunque en el torneo no salió, me siento contento de que al final el carro hiciera lo que tenía que hacer.</p>
+</div>
+<div class="tabbed-block">
+<p><strong>Jose Pablo Sánchez Guerrero</strong></p>
+<p>Para mí lo más interesante fue ver cómo todo lo que vimos en el semestre se juntaba en un solo proyecto: el carro del Proyecto 1, el PID, la visión con OpenCV y el Bluetooth. Me tocó ver de cerca la parte del programa y aprendí que gran parte del trabajo no es hacer que el carro se mueva, sino que sea seguro: que arranque detenido, que se pare si se pierde la conexión y que nunca se quede andando solo. La experiencia del torneo fue difícil, porque el carro no funcionó por la conexión, pero cuando se lo mostramos a la maestra funcionó perfectamente, y eso me dejó tranquilo. Me llevo la lección de probar siempre en las condiciones reales antes del día importante.</p>
+</div>
+<div class="tabbed-block">
+<p><strong>Abraham Ramírez García</strong></p>
+<p>Lo que más me sorprendió fue lo mucho que influye el ambiente en un sistema con cámara: la luz cambiaba los colores de la pelota y la red decidía si el carro podía o no recibir órdenes. Por eso me pareció muy útil que el programa pudiera calibrar la pelota con un clic y guardar la calibración. También aprendí a trabajar con más paciencia, porque muchas veces el problema no estaba donde creíamos, como pasó con los cables mal soldados. Me hubiera gustado que en el torneo saliera bien, pero el proyecto me dejó claro cómo se integran la mecánica, la electrónica y la programación en un robot autónomo.</p>
+</div>
+</div>
+</div>
+<p><em>Nota: se utilizó IA como apoyo para la estructura y redacción de este reporte. Las figuras 2 y 3 provienen de la presentación "Visión 101: Aplicaciones proyecto" de la materia.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.tooltips", "navigation.sections"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

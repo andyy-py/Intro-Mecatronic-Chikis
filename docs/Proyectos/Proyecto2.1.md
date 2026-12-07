@@ -572,7 +572,7 @@ class ControlPulsos:
 ## Video de demostración
 
 [*Detección del carro, la pelota y el objetivo funcionando*](./img_proyecto_2/deteccion.mp4) <br>
-
+**se pierde un poco la conexion pues la pelota es de dos colores y no la detecta bien (era la unica q teniamos para probar el codigo). Funciona mejor con una pelota de un mismo color**
 ---
 
 ## Requisitos vs. resultados
@@ -628,7 +628,7 @@ Si lo hiciera de nuevo, revisaría el cableado desde el principio, probaría los
 
 ## Resultado Final
 
-![Carro final](./img_proyecto_2/carro_con_aruco.jpg){ width=60% } <br>
+![Carro final](./img_proyecto_2/carro_con_aruco.jpeg){ width=60% } <br>
 *Carro final con el marcador ID 2 montado* <br>
 
 ![Detección en pantalla](./img_proyecto_2/pantalla_deteccion.png){ width=70% } <br>

@@ -95,7 +95,7 @@ Rúbrica (100 pts): funcionamiento por nivel 35 · robustez e integración 15 ·
 | Alimentación | Motores y ESP32 con fuentes separadas y GND común (igual que en el Proyecto 1) |
 | Servo para patear | No se usa: el carro no tiene servo; se quitó la tecla `k` del programa |
 
-![Carro con marcador](./img_proyecto_2/carro_con_aruco.jpg){ width=50% } <br>
+![Carro con marcador](./img_proyecto_2/carro_con_aruco.jpeg){ width=50% } <br>
 *Carro con el marcador ID 2 montado, borde superior hacia el frente* <br>
 
 ---

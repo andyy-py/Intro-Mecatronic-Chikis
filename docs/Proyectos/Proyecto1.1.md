@@ -29,9 +29,9 @@ Fabricar, diseñar y programar un carro utilizando un ESP32 controlado por Bluet
 ### Propios
 - Que tenga 4 llantas.
 - Que tenga un capote completo.
-- Utilizar un puente L289N.
+- Utilizar un puente L289N (se cambió por un TB6612FNG).
 - Que tenga unas pinzas para empujar la pelota.
-- Controlarlo con un control de Xbox.
+- Controlarlo con un control de Xbox (al final se usó un Joy-Con).
 
 ---
 
@@ -52,7 +52,7 @@ Fabricar, diseñar y programar un carro utilizando un ESP32 controlado por Bluet
 - Cumplir los 8 requisitos funcionales.
 - Tener un failsafe donde el carro se detenga al no recibir indicaciones.
 - Entregar el repositorio en tiempo y forma.
-- Lograr controlar el carro por medio de un control de Xbox.
+- Lograr controlar el carro por medio de un control de Xbox (se logró con un Joy-Con).
 
 ---
 
